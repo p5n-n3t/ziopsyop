@@ -7,6 +7,7 @@ import { TerrorDensityGauge } from "@/components/viz/TerrorDensityGauge";
 import { SilenceMap } from "@/components/viz/SilenceMap";
 import { SourceSpectrumChart } from "@/components/viz/SourceSpectrumChart";
 import { EventCoverageComparison } from "@/components/viz/EventCoverageComparison";
+import { LanguageRhetoric } from "@/components/viz/LanguageRhetoric";
 import { FramingGradientTimeline } from "@/components/viz/FramingGradientTimeline";
 import { ContradictionRegistry } from "@/components/viz/ContradictionRegistry";
 import { PageIntro } from "@/components/PageIntro";
@@ -175,6 +176,8 @@ export function MediaWarContent() {
           <FramingGradientTimeline />
         </motion.div>
       </section>
+
+      <LanguageRhetoric />
 
       {/* Key Claims */}
       <section className="max-w-4xl mx-auto px-4 md:px-6 mt-14">
