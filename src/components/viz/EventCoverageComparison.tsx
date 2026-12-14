@@ -55,7 +55,7 @@ export function EventCoverageComparison() {
   const rafRef = useRef<number>(0);
 
   useEffect(() => {
-    fetch("/api/v2/event-coverage")
+    fetch("/api/v3/event-coverage")
       .then((r) => r.json())
       .then((d: EventEntry[]) => {
         setEvents(d);

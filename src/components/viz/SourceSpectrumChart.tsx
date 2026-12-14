@@ -76,7 +76,7 @@ export function SourceSpectrumChart() {
 
   // Fetch data
   useEffect(() => {
-    fetch("/api/v2/framing-spectrum")
+    fetch("/api/v3/framing-spectrum")
       .then((r) => r.json())
       .then((d: FramingData) => setData(d))
       .catch(() => {});
