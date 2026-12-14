@@ -116,9 +116,34 @@ export async function GET(request: Request) {
   const r3 = await insert("event_coverage_verified", eventRows);
   log.push(`event_coverage_verified: ${r3.ok ? "OK" : r3.status + " " + r3.body}`);
 
+  // ── 5. Framing monthly (insert in batches of 50) ──────────────────────────
+  try {
+    const monthlyUrl = new URL("/data/framing-monthly.json", SUPABASE_URL.replace("supabase.co", "ziopsyop.me").replace("elzmcmpinigpthnklhgj.", "").replace("https://", "https://www."));
+    // Fallback: read from public path
+    const origin = "https://www.ziopsyop.me";
+    const monthlyRes = await fetch(`${origin}/data/framing-monthly.json`);
+    if (monthlyRes.ok) {
+      const monthly: Record<string, unknown>[] = await monthlyRes.json();
+      // Insert in batches of 100
+      const batchSize = 100;
+      let inserted = 0;
+      for (let i = 0; i < monthly.length; i += batchSize) {
+        const batch = monthly.slice(i, i + batchSize);
+        const r = await insert("framing_monthly", batch);
+        if (r.ok) inserted += batch.length;
+      }
+      log.push(`framing_monthly: ${inserted}/${monthly.length} rows OK`);
+    } else {
+      log.push(`framing_monthly: skipped (${monthlyRes.status})`);
+    }
+  } catch (e) {
+    log.push(`framing_monthly: error ${e}`);
+  }
+
   return NextResponse.json({
     status: "complete",
     log,
+    tables: ["source_metadata", "source_framing_totals", "event_coverage_verified", "framing_monthly"],
     note: "Tables must be pre-created via Supabase Dashboard SQL. See /api/migrate/schema.sql",
   });
 }
