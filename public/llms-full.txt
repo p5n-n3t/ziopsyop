@@ -1,0 +1,51 @@
+# ZIOPSYOP — Full Technical Documentation
+
+This is the extended version of llms.txt for AI agents that need detailed technical context.
+
+## Architecture
+
+- Framework: Next.js 16.2.6 (App Router, Turbopack)
+- Styling: Tailwind CSS with custom design tokens
+- Animation: Framer Motion, canvas-based data visualizations
+- Data: Supabase (Part I/II), pre-computed JSON files (Part III)
+- Deployment: Vercel
+- Analytics: Tianji self-hosted
+
+## Data Pipeline
+
+### Part III Media Analysis Pipeline
+1. 20 Telegram JSON exports normalized to canonical JSONL (1.47M records)
+2. 47-topic hierarchical taxonomy with Arabic/Hebrew/English keywords
+3. Keyword-based classification: include/review/exclude per record
+4. Framing analysis: 10 keyword groups measured per 1,000 words
+5. Event verification: UNIFIL-documented events checked against coverage rates
+6. Temporal linking: 1,066 measured news-to-Discord propagation links
+
+### Source Inventory (20 channels)
+| Source | Language | Messages |
+|--------|----------|----------|
+| Channel 14 | Hebrew | 93,654 |
+| Ynet | Hebrew | 46,425 |
+| Haaretz | Hebrew + English | 35,472 |
+| Kan 11 | Hebrew | 117,313 |
+| Times of Israel | English | 9,140 |
+| ILTV | English | 6,167 |
+| Jerusalem Post | English | 18,753 |
+| Arab48 | Arabic | 186,349 |
+| Al-Manar | Arabic + English | 178,077 |
+| Al Mayadeen | Arabic + English | 86,253 |
+| Al Jadeed | Arabic | 166,350 |
+| LBCI | Arabic | 193,856 |
+| Al Jazeera | Arabic + English | 65,054 |
+| Al Arabiya | English | 117,435 |
+| CNN | English | 190,863 |
+| Middle East Eye | English | 17,198 |
+
+## API Endpoints
+
+- GET /api/media-events?start=YYYY-MM-DD&end=YYYY-MM-DD — Supabase media events (3 sources)
+- GET /api/v2/framing-spectrum — Per-word framing rates for all sources
+- GET /api/v2/event-coverage — UNIFIL event coverage comparison
+- GET /api/v2/media-volumes — Monthly message volumes
+- GET /api/reaction-clock — Part I reaction time data
+- GET /api/silence-map — Silence map day-level data

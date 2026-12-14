@@ -10,7 +10,7 @@
  *  34.0 – 37.5  06/06 SIGNAL FROM NOISE
  *  37.5 – 40.0  CLOSING I   — ASCII flag fills the screen
  *  40.0 – 42.5  CLOSING II  — the star shatters; the eye returns; the cedar begins to grow
- *  42.5 – 47.5  CLOSING III — WE ARE RATHBONE, in live multicoloured ASCII
+ *  42.5 – 47.5  CLOSING III — COUNTER SIGNAL, in live multicoloured ASCII
  *  47.5 – 48.9  OUTRO       — CRT knob power-off
  *  48.9 – 53.0  CEDAR       — the cedar materialises alone on black, then hands off
  */
@@ -49,7 +49,7 @@ export const BOOT_PHASES: BootPhase[] = [
   { id: 'signal', start: 34, end: 37.5, railIndex: 6, railLabel: '06 / 06 — DECLASSIFY' },
   { id: 'flag', start: 37.5, end: 40, railIndex: 6, railLabel: 'THE APPARATUS' },
   { id: 'shatter', start: 40, end: 42.5, railIndex: 6, railLabel: 'THE NOTICING' },
-  { id: 'creed', start: 42.5, end: 47.5, railIndex: 6, railLabel: 'WE ARE RATHBONE' },
+  { id: 'creed', start: 42.5, end: 47.5, railIndex: 6, railLabel: 'COUNTER SIGNAL' },
   { id: 'tvoff', start: 47.5, end: 48.9, railIndex: 6, railLabel: 'SIGNING OFF' },
   { id: 'cedar', start: 48.9, end: 53, railIndex: 6, railLabel: 'LEBANON' },
 ]
@@ -98,9 +98,9 @@ export interface IntroPhrase {
 }
 
 export const INTRO_PHRASES: IntroPhrase[] = [
-  { text: 'ZIONIST KRYPTONITE IS THE NOTICING', at: 3.2, until: 6.2 },
-  { text: 'WE ARE KRYPTONITE', at: 6.2, until: 8.2 },
-  { text: 'WE ARE RE', emphasis: 'RATHBONE', at: 8.2, until: 10.5 },
+  { text: 'DOCUMENT THE CLAIM', at: 3.2, until: 6.2 },
+  { text: 'TRACE THE SOURCE', at: 6.2, until: 8.2 },
+  { text: 'COUNTER', emphasis: 'SIGNAL', at: 8.2, until: 10.5 },
 ]
 
 /** How long a phrase keeps rendering after `until` so its exit animation can play. */

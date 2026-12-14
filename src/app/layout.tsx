@@ -21,24 +21,41 @@ const jet = JetBrains_Mono({
 
 const SITE_URL = "https://ziopsyop.me";
 
+const SITE_DESCRIPTION =
+  "ZIOPSYOP is an open-source counter-propaganda platform documenting Israeli information operations — analyzing 1.1M+ messages across 20 news channels, the Forbidden Bromance Discord, and Reddit.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "ZIOPSYOP — Signal From Noise | Influence Operation Forensics",
     template: "%s | ZIOPSYOP",
   },
-  description:
-    "Open-source forensic investigation across Reddit behavior, battlefield records, campaign video, and competing media systems in the Lebanon-Israel conflict.",
+  description: SITE_DESCRIPTION,
   keywords: [
     "OSINT",
     "influence operations",
     "psyop analysis",
+    "counter-propaganda",
+    "media framing analysis",
+    "Israel Lebanon conflict",
+    "propaganda detection",
     "Reddit forensics",
     "ForbiddenBromance",
     "counter-intelligence",
     "data journalism",
     "Lebanon",
     "astroturfing detection",
+    "Israeli media bias",
+    "Channel 14",
+    "UNIFIL ceasefire violations",
+    "narrative analysis",
+    "information warfare",
+    "media comparison",
+    "terror framing",
+    "civilian casualties reporting",
+    "battlefield analytics",
+    "IHL compliance",
+    "open source intelligence",
   ],
   authors: [{ name: "ZIOPSYOP" }],
   alternates: { canonical: SITE_URL },
@@ -47,8 +64,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: "ZIOPSYOP",
     title: "ZIOPSYOP — Signal From Noise",
-    description:
-      "Three investigative fronts: influence-network behavior, battlefield evidence, and the media systems that construct public reality.",
+    description: SITE_DESCRIPTION,
     images: [
       {
         url: "/og-image.png",
@@ -61,8 +77,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "ZIOPSYOP — Signal From Noise",
-    description:
-      "Open-source forensics across influence networks, battlefield evidence, campaign video, and media narratives.",
+    description: SITE_DESCRIPTION,
     images: ["/og-image.png"],
   },
   icons: {
@@ -105,6 +120,49 @@ export default function RootLayout({
           href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
           integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
           crossOrigin=""
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "ZIOPSYOP",
+              alternateName: "Signal From Noise",
+              url: "https://ziopsyop.me",
+              description: SITE_DESCRIPTION,
+              publisher: {
+                "@type": "Organization",
+                name: "ZIOPSYOP",
+                url: "https://ziopsyop.me",
+              },
+              potentialAction: {
+                "@type": "SearchAction",
+                target: "https://ziopsyop.me/?q={search_term_string}",
+                "query-input": "required name=search_term_string",
+              },
+            }),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "ResearchProject",
+              name: "ZIOPSYOP — Influence Operation Forensics",
+              description:
+                "Open-source counter-propaganda platform analyzing 1.47M+ messages across 20 multilingual news channels to document media framing patterns in the Israel-Lebanon conflict.",
+              url: "https://ziopsyop.me",
+              about: [
+                { "@type": "Thing", name: "Information Operations" },
+                { "@type": "Thing", name: "Media Framing Analysis" },
+                { "@type": "Thing", name: "Israel-Lebanon Conflict" },
+                { "@type": "Thing", name: "Counter-Propaganda" },
+                { "@type": "Thing", name: "OSINT" },
+              ],
+            }),
+          }}
         />
       </head>
       <body className="min-h-full flex flex-col bg-background">

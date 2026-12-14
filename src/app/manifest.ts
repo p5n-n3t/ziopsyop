@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "ZIOPSYOP — Signal From Noise",
     short_name: "ZIOPSYOP",
     description:
-      "Open-source forensic analysis of a coordinated influence operation targeting Lebanese communities on Reddit.",
+      "Open-source counter-propaganda platform analyzing 1.47M+ messages across 20 multilingual news channels, Reddit, and Discord to document Israeli information operations in the Lebanon conflict.",
     start_url: "/",
     display: "standalone",
     background_color: "#060608",

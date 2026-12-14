@@ -5,6 +5,9 @@ import { TracedCard } from "@/components/fx/TracedCard";
 import { MediaNarrativeTimeline } from "@/components/viz/MediaNarrativeTimeline";
 import { TerrorDensityGauge } from "@/components/viz/TerrorDensityGauge";
 import { SilenceMap } from "@/components/viz/SilenceMap";
+import { SourceSpectrumChart } from "@/components/viz/SourceSpectrumChart";
+import { EventCoverageComparison } from "@/components/viz/EventCoverageComparison";
+import { FramingGradientTimeline } from "@/components/viz/FramingGradientTimeline";
 import { ContradictionRegistry } from "@/components/viz/ContradictionRegistry";
 import { PageIntro } from "@/components/PageIntro";
 import Link from "next/link";
@@ -66,16 +69,18 @@ export function MediaWarContent() {
               THESIS
             </p>
             <p className="text-sm md:text-base text-foreground leading-relaxed">
-              Channel 14 is an influential right-wing Israeli broadcaster whose
-              coverage frequently tracks official security narratives. Al-Manar is
-              affiliated with Hezbollah; Al Mayadeen is a regional outlet aligned
-              with the resistance axis. None is treated here as a neutral truth machine.
+              Twenty news sources across five languages. Israeli right-wing channels
+              (Channel 14, Ynet, ILTV) on one end. Lebanese resistance outlets
+              (Al-Manar, Al Mayadeen) on the other. Israeli centrist press (Haaretz,
+              Kan 11) and Arab48 in between. None is a neutral truth machine — but
+              the gap between them is measurable, and that gap is the evidence.
             </p>
             <p className="mt-4 text-sm text-muted leading-relaxed">
-              Their 46,555 indexed publications are treated as primary material:
-              parsed message by message, compared at day grain, and checked against
-              the separately sourced incident record. The question is not which feed
-              to believe wholesale, but what each one amplified, reframed, or omitted.
+              1.47 million indexed messages across 20 multilingual sources — Arabic,
+              Hebrew, and English — parsed message by message, compared at day grain,
+              and checked against UNIFIL-documented incident records. The question is
+              not which feed to believe wholesale, but what each one amplified, reframed,
+              or omitted.
             </p>
             <p className="mt-4 font-mono text-[10px] tracking-[0.2em] text-threat">
               THE RECORD SPEAKS. THE CONTRADICTIONS ARE THE EVIDENCE.
@@ -109,9 +114,9 @@ export function MediaWarContent() {
           className="grid grid-cols-3 gap-4"
         >
           {[
-            { value: "27,104", label: "AL-MANAR MESSAGES", color: "text-primary", traceColor: "lime" },
-            { value: "13,287", label: "AL-MAYADEEN MESSAGES", color: "text-purple-400", traceColor: "purple" },
-            { value: "6,164", label: "CHANNEL 14 MESSAGES", color: "text-threat", traceColor: "var(--threat)" },
+            { value: "1.47M+", label: "MESSAGES ANALYZED", color: "text-primary", traceColor: "lime" },
+            { value: "20", label: "NEWS SOURCES · 5 LANGUAGES", color: "text-purple-400", traceColor: "purple" },
+            { value: "21.6×", label: "TERROR-FRAMING GAP · CH14 vs AL-MANAR", color: "text-threat", traceColor: "var(--threat)" },
           ].map((stat) => (
             <TracedCard
               key={stat.label}
@@ -142,6 +147,33 @@ export function MediaWarContent() {
       {/* Contradiction Registry */}
       <section className="max-w-5xl mx-auto px-4 md:px-6 mt-6">
         <ContradictionRegistry />
+      </section>
+
+      <section className="max-w-5xl mx-auto px-4 md:px-6 mt-10">
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
+          <p className="font-mono text-[10px] tracking-[0.4em] text-muted-2 mb-3">
+            {"// EX-MW-04 — SOURCE SPECTRUM · TERROR FRAMING PER 1,000 WORDS"}
+          </p>
+          <SourceSpectrumChart />
+        </motion.div>
+      </section>
+
+      <section className="max-w-5xl mx-auto px-4 md:px-6 mt-10">
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
+          <p className="font-mono text-[10px] tracking-[0.4em] text-muted-2 mb-3">
+            {"// EX-MW-05 — UNIFIL-VERIFIED COVERAGE GAPS"}
+          </p>
+          <EventCoverageComparison />
+        </motion.div>
+      </section>
+
+      <section className="max-w-5xl mx-auto px-4 md:px-6 mt-10">
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
+          <p className="font-mono text-[10px] tracking-[0.4em] text-muted-2 mb-3">
+            {"// EX-MW-06 — FRAMING DENSITY OVER TIME"}
+          </p>
+          <FramingGradientTimeline />
+        </motion.div>
       </section>
 
       {/* Key Claims */}
@@ -214,12 +246,12 @@ export function MediaWarContent() {
             DATA SOURCE
           </p>
           <p className="mt-2 text-xs text-muted leading-relaxed max-w-lg mx-auto">
-            Publisher-feed exports: ManarTV-EN (Al-Manar, Hezbollah-affiliated),
-            Al Mayadeen English (resistance-axis aligned), and Channel 14 English
-            Edition (right-wing Israeli broadcaster). Publications are parsed,
-            filtered for Lebanon-Israel relevance, and categorized; feed silence
-            is preserved as missing observation unless a separately verified omission
-            test supports a stronger claim.
+            20 Telegram news channels: 4 Lebanese Arabic (Al-Manar, Al Mayadeen,
+            Al Jadeed, LBCI), 2 Lebanese English, 5 Israeli (Channel 14, Ynet, Haaretz,
+            Kan 11, ILTV), 2 Israeli English (Times of Israel, Jerusalem Post), 1 Israeli
+            Arabic (Arab48), and 4 regional English (CNN, Al Jazeera, MEE, Al Arabiya).
+            1.47M messages parsed, classified by a 47-topic taxonomy, framing-analyzed
+            per 1,000 words, and checked against UNIFIL-documented events.
           </p>
           <p className="mt-3 font-mono text-[9px] tracking-[0.2em] text-muted-2">
             EVERY CLAIM SHOULD BE TRACEABLE. EVERY GAP STAYS VISIBLE.

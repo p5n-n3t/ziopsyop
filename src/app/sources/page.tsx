@@ -32,8 +32,8 @@ const sources: SourceCategory[] = [
     category: "International Organizations",
     entries: [
       { title: 'MDE 18/9552/2025 — "Nowhere to Return: Israel\'s extensive destruction of Southern Lebanon"', org: "Amnesty International", date: "Aug 2025", url: "https://www.amnesty.org/en/documents/mde18/9552/2025/en/", exhibits: ["EX-32"] },
-      { title: "Lebanon conflict reports 2024-2025", org: "Human Rights Watch", date: "2024-2025", url: "https://www.hrw.org", exhibits: [] },
-      { title: "Press releases and incident reports 2024-2025", org: "UNIFIL", date: "2024-2025", url: "https://unifil.unmissions.org", exhibits: [] },
+      { title: "Lebanon conflict reports 2024-2025", org: "Human Rights Watch", date: "2024-2025", url: "https://www.hrw.org/middle-east/north-africa/lebanon", exhibits: [] },
+      { title: "Press releases and incident reports 2024-2025", org: "UNIFIL", date: "2024-2025", url: "https://unifil.unmissions.org/unifil-operational-news", exhibits: [] },
       { title: "Healthcare worker casualties — Lebanon", org: "WHO", date: "2024-2025", url: "https://www.who.int", exhibits: [] },
     ],
   },
@@ -78,8 +78,19 @@ const sources: SourceCategory[] = [
     entries: [
       { title: "Health-facility, health-worker and emergency reporting", org: "World Health Organization — Lebanon", date: "2024-2026", url: "https://www.emro.who.int/countries/lbn/index.html", exhibits: ["EX-20", "EX-22"] },
       { title: "Children, displacement and humanitarian situation reports", org: "UNICEF Lebanon", date: "2024-2026", url: "https://www.unicef.org/lebanon/", exhibits: [] },
-      { title: "Peacekeeper incidents, Blue Line reporting and official statements", org: "UNIFIL", date: "2024-2026", url: "https://unifil.unmissions.org/", exhibits: [] },
+      { title: "Peacekeeper incidents, Blue Line reporting and official statements", org: "UNIFIL", date: "2024-2026", url: "https://unifil.unmissions.org/unifil-operational-news", exhibits: [] },
       { title: "Journalist casualty documentation", org: "Committee to Protect Journalists", date: "2024-2026", url: "https://cpj.org/mideast/lebanon/", exhibits: [] },
+    ],
+  },
+  {
+    category: "Publisher and Organization Directories",
+    entries: [
+      { title: "Lebanon country page", org: "OCHA", date: "", url: "https://www.unocha.org/lebanon", exhibits: [] },
+      { title: "Lebanon country page", org: "Amnesty International", date: "", url: "https://www.amnesty.org/en/location/middle-east-and-north-africa/lebanon/", exhibits: [] },
+      { title: "Publication archive", org: "Electronic Intifada", date: "", url: "https://electronicintifada.net/", exhibits: [] },
+      { title: "Publication archive", org: "Middle East Eye", date: "", url: "https://www.middleeasteye.net/", exhibits: [] },
+      { title: "Human rights documentation", org: "B'Tselem", date: "", url: "https://www.btselem.org/", exhibits: [] },
+      { title: "YouTube channel", org: "Jon Elmer", date: "", url: "https://www.youtube.com/@jonelmer", exhibits: [] },
     ],
   },
   {
@@ -91,6 +102,33 @@ const sources: SourceCategory[] = [
     ],
   },
 ];
+
+function SourceLink({ url, text }: { url: string; text: string }) {
+  return (
+    <a href={url} target="_blank" rel="noopener noreferrer" className="text-primary hover:text-foreground transition-colors underline underline-offset-4">
+      {text}
+    </a>
+  );
+}
+
+const referenceUrls: Record<string, string> = {
+  "Al-Manar": "https://english.almanar.com.lb/",
+  "Al Mayadeen": "https://english.almayadeen.net/",
+  "Channel 14": "https://www.c14.co.il/",
+  "Times of Israel": "https://www.timesofisrael.com/",
+  "Al Jazeera English": "https://www.aljazeera.com/",
+  "BBC/BBC Verify": "https://www.bbc.com/news/bbcverify",
+  BBC: "https://www.bbc.com/news",
+  "Arctic Shift": "https://arctic-shift.photon-reddit.com",
+};
+
+const referencePattern = new RegExp(`(${Object.keys(referenceUrls).join("|")})`, "g");
+
+function LinkedReferences({ text }: { text: string }) {
+  return text.split(referencePattern).map((part, i) =>
+    referenceUrls[part] ? <SourceLink key={i} url={referenceUrls[part]} text={part} /> : part
+  );
+}
 
 const container = { hidden: {}, visible: { transition: { staggerChildren: 0.08 } } };
 const item = { hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4 } } };
@@ -145,7 +183,7 @@ export default function SourcesPage() {
         <div className="mb-12 border-l-2 border-amber-300/50 bg-amber-300/[0.035] px-4 py-3">
           <p className="font-mono text-[9px] tracking-[0.16em] text-amber-200">PROVENANCE STATUS // CURRENT VS INTENDED</p>
           <p className="mt-2 text-[11px] leading-relaxed text-gray-400">
-            Al-Manar, Al Mayadeen and Channel 14 are currently ingested. Times of Israel, Al Jazeera English and BBC are the next benchmark streams. Labels marked QUEUED describe the approved research design, not rows already present in the database.
+            <LinkedReferences text="Al-Manar, Al Mayadeen and Channel 14 are currently ingested. Times of Israel, Al Jazeera English and BBC are the next benchmark streams. Labels marked QUEUED describe the approved research design, not rows already present in the database." />
           </p>
         </div>
 
@@ -182,7 +220,7 @@ export default function SourcesPage() {
                     <td className="px-3 py-2.5 text-amber-200/80">{dataset.layer}</td>
                     <td className="px-3 py-2.5 text-gray-400">{dataset.grain}</td>
                     <td className="px-3 py-2.5 text-gray-400">{dataset.coverage}</td>
-                    <td className="px-3 py-2.5 text-gray-500">{dataset.provenance}</td>
+                    <td className="px-3 py-2.5 text-gray-500"><LinkedReferences text={dataset.provenance} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -218,7 +256,7 @@ export default function SourcesPage() {
               <article key={gate.title} className="border border-white/[0.08] bg-white/[0.018] p-5">
                 <p className="font-mono text-[8px] tracking-[0.2em] text-rose-300">{gate.status}</p>
                 <h3 className="mt-2 text-sm font-semibold text-white">{gate.title}</h3>
-                <p className="mt-3 text-[11px] leading-relaxed text-gray-400">{gate.detail}</p>
+                <p className="mt-3 text-[11px] leading-relaxed text-gray-400"><LinkedReferences text={gate.detail} /></p>
               </article>
             ))}
           </div>
@@ -249,10 +287,10 @@ export default function SourcesPage() {
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                       <div className="flex-1 min-w-0">
-                        <p className="text-gray-300 text-sm leading-relaxed">{entry.title}</p>
+                        <p className="text-gray-300 text-sm leading-relaxed">{entry.url ? <SourceLink url={entry.url} text={entry.title} /> : entry.title}</p>
                         <div className="flex items-center gap-3 mt-1.5">
                           <span className="text-[10px] tracking-[0.3em] uppercase text-gray-500 font-mono">
-                            {entry.org}
+                            {entry.url ? <SourceLink url={entry.url} text={entry.org} /> : entry.org}
                           </span>
                           <span className="text-[10px] text-gray-600 font-mono">{entry.date}</span>
                         </div>
@@ -266,16 +304,6 @@ export default function SourcesPage() {
                             {ex}
                           </span>
                         ))}
-                        {entry.url && (
-                          <a
-                            href={entry.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-[10px] tracking-[0.2em] uppercase font-mono text-cyan-400 hover:text-cyan-300 transition-colors"
-                          >
-                            [src]
-                          </a>
-                        )}
                       </div>
                     </div>
                   </motion.div>

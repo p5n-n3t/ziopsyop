@@ -1,0 +1,19 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: screen;
+}
+.sprite { position: absolute; z-index: 0; pointer-events: none; }
+.drift { animation: flight 60s ease-in-out infinite alternate; }
+@keyframes flight { to { transform: translate(var(--drift), -9px); } }
+@supports (animation-timeline: scroll()) {
+  .parallax { animation: scroll-shift linear both; animation-timeline: scroll(root); }
+  @keyframes scroll-shift { to { transform: translateY(-60px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sprite { display: none; }
+  .drift, .parallax { animation: none; }
+}

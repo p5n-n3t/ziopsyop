@@ -3,7 +3,7 @@
 import { LEET_MAP, SCRAMBLE_CHARS } from '@/lib/boot/leet'
 import { mulberry32 } from '@/lib/boot/wordmark'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { RathboneSvg } from './rathbone-svg'
+import { SignalSvg } from './signal-svg'
 
 /**
  * Cinematic phrase engine.
@@ -11,7 +11,7 @@ import { RathboneSvg } from './rathbone-svg'
  * — Hold: only O/I/E alternate letter↔digit (0/1/3), two-way forever,
  *   flashing mint on each flip; a shimmer sweep passes over the lockup.
  * — Exit: per-character glitch dissolve, center-out.
- * — Emphasis word (RATHBONE): rendered as a layered SVG wordmark —
+ * — Emphasis word (SIGNAL): rendered as a layered SVG wordmark —
  *   draw-on outline, grain-displaced gradient body, chromatic ghosts,
  *   specular sweep, scanline texture, targeting furniture — slammed in
  *   after the base line resolves, with one screen shake on lock.
@@ -184,7 +184,7 @@ export function CinematicPhrase({ text, emphasis, exiting = false, size = 'md', 
         ))}
       </p>
 
-      {/* emphasis: SVG RATHBONE lockup on its own line */}
+      {/* emphasis: SVG SIGNAL lockup on its own line */}
       {hasEmph && (
         <div
           className={`mt-[0.35em] w-full ${exiting ? 'zio-char-out' : emphIn ? 'zio-slam' : 'opacity-0'}`}
@@ -193,7 +193,7 @@ export function CinematicPhrase({ text, emphasis, exiting = false, size = 'md', 
             animationDelay: exiting ? '80ms' : undefined,
           }}
         >
-          {emphIn && <RathboneSvg />}
+          {emphIn && <SignalSvg />}
         </div>
       )}
 

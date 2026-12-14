@@ -5,49 +5,19 @@ import { mulberry32 } from '@/lib/boot/wordmark'
 import { resolveCanvasMonoFont } from '@/lib/boot/canvas-font'
 import { useEffect, useMemo, useRef } from 'react'
 
-/**
- * Large lettering built entirely from live ASCII characters on canvas.
- * Every cell independently churns its glyph and cycles through a travelling
- * multi-colour wave, so the wordmark is never static for a single frame.
- *
- * `emphasisWord` gets a hotter palette, a larger glyph weight, a chromatic
- * ghost and a slow shimmer sweep.
- */
+/** Live block lettering: a centre-out detonation followed by a mint scan pulse. */
+const CHURN = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+*#%@=&$?/\\|<>'
+type RGB = [number, number, number]
 
-const CHURN = '01345789+*#%@=&$?/\\|<>oOxXAV'
-const CHURN_EMPH = 'RATHBONE013#%@*'
+function themeColor(value: string, fallback: RGB): RGB {
+  const hex = value.trim().match(/^#([0-9a-f]{6})$/i)
+  if (hex) return [0, 2, 4].map((i) => parseInt(hex[1].slice(i, i + 2), 16)) as RGB
+  const rgb = value.match(/^rgba?\(\s*(\d+)[, ]+\s*(\d+)[, ]+\s*(\d+)/)
+  return rgb ? [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])] : fallback
+}
 
-/** Cool → hot travelling palette (mint, cyan, lime, amber, coral, violet). */
-const PALETTE: Array<[number, number, number]> = [
-  [62, 230, 193],
-  [92, 214, 255],
-  [163, 230, 76],
-  [255, 199, 92],
-  [255, 96, 112],
-  [150, 122, 255],
-]
-
-const PALETTE_EMPH: Array<[number, number, number]> = [
-  [255, 232, 150],
-  [255, 168, 92],
-  [255, 92, 108],
-  [255, 60, 80],
-  [255, 140, 96],
-  [255, 214, 120],
-]
-
-function lerpColor(ramp: Array<[number, number, number]>, t: number) {
-  const n = ramp.length
-  const p = ((t % 1) + 1) % 1
-  const i = Math.floor(p * n)
-  const f = p * n - i
-  const a = ramp[i % n]
-  const b = ramp[(i + 1) % n]
-  return [
-    Math.round(a[0] + (b[0] - a[0]) * f),
-    Math.round(a[1] + (b[1] - a[1]) * f),
-    Math.round(a[2] + (b[2] - a[2]) * f),
-  ] as const
+function mixColor(a: RGB, b: RGB, t: number): RGB {
+  return a.map((v, i) => Math.round(v + (b[i] - v) * t)) as RGB
 }
 
 interface CellState extends BlockCell {
@@ -64,7 +34,7 @@ export function AsciiWordmark({
   getT,
   startAt,
   className,
-  maxCell = 15,
+  maxCell = 22,
 }: {
   words: string[]
   emphasisWord?: number
@@ -83,21 +53,28 @@ export function AsciiWordmark({
     const ctx = canvas.getContext('2d')
     if (!ctx) return
     const monoFont = resolveCanvasMonoFont()
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const styles = getComputedStyle(canvas)
+    const mint = themeColor(styles.getPropertyValue('--zio-mint'), [62, 230, 193])
+    const primary = themeColor(styles.getPropertyValue('--primary'), [182, 255, 124])
+    const threat = themeColor(styles.getPropertyValue('--threat'), [255, 77, 94])
 
     const rng = mulberry32(90210)
     const cells: CellState[] = layout.cells.map((c) => ({
       ...c,
       ch: CHURN[Math.floor(rng() * CHURN.length)],
-      nextFlip: rng() * 0.2,
+      nextFlip: rng() * 0.05,
       seed: rng(),
       // materialise centre-out per column, with a little jitter
-      appearAt: Math.abs(c.u - 0.5) * 0.85 + rng() * 0.16 + c.gy * 0.012,
+      appearAt: Math.abs(c.u - 0.5) * 0.34 + rng() * 0.055,
       isEmph: c.word === emphasisWord,
     }))
 
     let raf = 0
     let running = true
     let cell = 10
+    let row = 15
+    let fontPx = 22
     let w = 0
     let h = 0
     let originX = 0
@@ -111,9 +88,13 @@ export function AsciiWordmark({
       canvas.width = Math.floor(w * dpr)
       canvas.height = Math.floor(h * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      cell = Math.max(3, Math.min(maxCell, Math.floor((w * 0.94) / layout.cols), Math.floor(h / (layout.rows + 1))))
+      // Keep the full word in its caller's box. Glyph size and grid pitch are
+      // independent: narrow screens compress glyph width, never drop the word.
+      cell = Math.min(Math.max(maxCell, 22), (w * 0.94) / layout.cols)
+      row = Math.min(cell * 1.5, h / (layout.rows + 1))
+      fontPx = Math.max(window.innerWidth < 640 ? 18 : 22, cell * 1.08)
       originX = (w - layout.cols * cell) / 2
-      originY = (h - layout.rows * cell) / 2
+      originY = (h - layout.rows * row) / 2
     }
 
     let prev = performance.now()
@@ -125,9 +106,9 @@ export function AsciiWordmark({
 
       const local = getT() - startAt
       ctx.clearRect(0, 0, w, h)
-      if (local < -0.05) return
+      if (w <= 0 || h <= 0 || local < 0) return
 
-      const fontPx = Math.round(cell * 1.02)
+      const reducedMotion = motion.matches
       ctx.font = `700 ${fontPx}px ${monoFont}`
       ctx.textAlign = 'center'
       ctx.textBaseline = 'middle'
@@ -136,64 +117,71 @@ export function AsciiWordmark({
         const age = local - c.appearAt
         if (age < 0) continue
 
-        // glyph churn — faster while materialising, then a steady simmer
+        // The entire alphabet stays in circulation after the entrance.
         c.nextFlip -= dt
-        if (c.nextFlip <= 0) {
-          const pool = c.isEmph ? CHURN_EMPH : CHURN
-          c.ch = pool[Math.floor(rng() * pool.length)]
-          c.nextFlip = age < 0.5 ? 0.03 + rng() * 0.05 : 0.1 + rng() * 0.5
+        if (!reducedMotion && c.nextFlip <= 0) {
+          c.ch = CHURN[Math.floor(rng() * CHURN.length)]
+          c.nextFlip = age < 0.45 ? 0.018 + rng() * 0.028 : 0.045 + rng() * 0.075
         }
 
-        const x = originX + c.gx * cell + cell / 2
-        const yBase = originY + c.gy * cell + cell / 2
+        const targetX = originX + (c.gx + 0.5) * cell
+        const targetY = originY + (c.gy + 0.5) * row
+        const settle = reducedMotion ? 1 : Math.min(1, age / 0.46)
+        // Back easing sends the centre burst just past its resting grid.
+        const q = settle - 1
+        const ease = 1 + 2.7 * q * q * q + 1.7 * q * q
+        const burst = Math.sin(settle * Math.PI) * (1 - settle)
+        const x = w / 2 + (targetX - w / 2) * ease
+        const y = h / 2 + (targetY - h / 2) * ease + Math.sin(c.seed * 24) * row * burst
 
-        // entrance: rise + settle
-        const settle = Math.min(1, age / 0.42)
-        const ease = 1 - Math.pow(1 - settle, 3)
-        const y = yBase + (1 - ease) * cell * 1.6
+        // Brief threat peaks interrupt a predominantly mint signal. Both
+        // theme endpoints participate, without a rainbow palette.
+        const pulse = reducedMotion ? 0 : Math.pow(Math.max(0, Math.sin(local * 2.4 - c.u * 2.2)), 10)
+        const base = mixColor(mint, primary, 0.12 + pulse * 0.16)
+        const [r, g, b] = mixColor(base, threat, pulse * (c.isEmph ? 0.72 : 0.5))
+        const scan = reducedMotion ? -2 : ((local * 0.62) % 1.5) - 0.25
+        const band = Math.exp(-Math.pow((c.u - scan) * 12, 2))
+        const rowScan = reducedMotion ? 0 : Math.pow(Math.max(0, Math.cos(c.gy * 0.8 - local * 5)), 12)
+        const alpha = (0.68 + band * 0.26 + rowScan * 0.06) * Math.min(1, settle * 4)
+        const glyphWidth = cell * 0.92
 
-        // travelling colour wave: position + time + per-cell jitter
-        const ramp = c.isEmph ? PALETTE_EMPH : PALETTE
-        const wave = c.u * 1.35 - local * 0.42 + c.gy * 0.045 + c.seed * 0.06
-        const [r, g, b] = lerpColor(ramp, wave)
-
-        // vertical shimmer band sweeping across the lockup
-        const band = Math.exp(-Math.pow((c.u - (((local * 0.5) % 1.6) - 0.3)) * 5.5, 2))
-        const boost = 0.55 + 0.45 * ease + band * 0.7
-        const alpha = Math.min(1, boost) * (c.isEmph ? 1 : 0.92)
-
-        if (c.isEmph) {
-          // chromatic ghosts on the emphasis word
-          const gh = Math.sin(local * 7 + c.seed * 9) * 1.4
-          ctx.globalAlpha = alpha * 0.32
-          ctx.fillStyle = 'rgba(92,214,255,1)'
-          ctx.fillText(c.ch, x - gh, y)
-          ctx.fillStyle = 'rgba(255,70,90,1)'
-          ctx.fillText(c.ch, x + gh, y)
-          ctx.shadowColor = 'rgba(255,90,110,0.85)'
-          ctx.shadowBlur = 12 + band * 14
-        } else {
-          ctx.shadowColor = `rgba(${r},${g},${b},0.55)`
-          ctx.shadowBlur = 6 + band * 10
+        if (settle < 1 && !reducedMotion) {
+          ctx.globalAlpha = (1 - settle) * 0.35
+          ctx.strokeStyle = `rgb(${r},${g},${b})`
+          ctx.lineWidth = 0.7
+          ctx.beginPath()
+          ctx.moveTo(w / 2 + (x - w / 2) * 0.72, h / 2 + (y - h / 2) * 0.72)
+          ctx.lineTo(x, y)
+          ctx.stroke()
         }
 
         ctx.globalAlpha = alpha
+        ctx.shadowColor = `rgba(${r},${g},${b},0.7)`
+        ctx.shadowBlur = (c.isEmph ? 7 : 4) + band * 12
         ctx.fillStyle = `rgb(${r},${g},${b})`
-        ctx.fillText(c.ch, x, y)
+        ctx.fillText(c.ch, x, y, glyphWidth)
+        if (band > 0.12) {
+          ctx.globalAlpha = band * 0.5
+          ctx.fillStyle = 'rgb(224,255,245)'
+          ctx.fillText(c.ch, x, y, glyphWidth)
+        }
         ctx.shadowBlur = 0
       }
       ctx.globalAlpha = 1
     }
 
     measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(canvas)
     window.addEventListener('resize', measure)
     raf = requestAnimationFrame(tick)
     return () => {
       running = false
       cancelAnimationFrame(raf)
+      observer.disconnect()
       window.removeEventListener('resize', measure)
     }
   }, [layout, emphasisWord, getT, startAt, maxCell])
 
-  return <canvas ref={canvasRef} aria-hidden="true" className={`h-full w-full ${className ?? ''}`} />
+  return <canvas ref={canvasRef} aria-hidden="true" className={`block h-full w-full min-w-[85vw] sm:min-w-0 ${className ?? ''}`} />
 }

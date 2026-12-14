@@ -1,0 +1,106 @@
+{
+  "al_jadeed_ar": {
+    "total_words": 3576140,
+    "terror_framing": 0.06,
+    "civilian_casualties": 0.43,
+    "human_shields": 0.0,
+    "weapons_procurement": 0.0,
+    "resistance_framing": 0.2
+  },
+  "al_jazeera_en": {
+    "total_words": 282534,
+    "terror_framing": 0.22,
+    "civilian_casualties": 0.01,
+    "human_shields": 0.0,
+    "weapons_procurement": 0.05,
+    "resistance_framing": 0.03
+  },
+  "al_mayadeen_ar": {
+    "total_words": 1929293,
+    "terror_framing": 0.13,
+    "civilian_casualties": 0.76,
+    "human_shields": 0.0,
+    "weapons_procurement": 0.01,
+    "resistance_framing": 0.35
+  },
+  "al_mayadeen_en": {
+    "total_words": 2059519,
+    "terror_framing": 0.24,
+    "civilian_casualties": 0.04,
+    "human_shields": 0.01,
+    "weapons_procurement": 0.08,
+    "resistance_framing": 1.31
+  },
+  "almanar_ar": {
+    "total_words": 3685938,
+    "terror_framing": 0.07,
+    "civilian_casualties": 1.36,
+    "human_shields": 0.0,
+    "weapons_procurement": 0.0,
+    "resistance_framing": 0.53
+  },
+  "almanar_en": {
+    "total_words": 571881,
+    "terror_framing": 0.24,
+    "civilian_casualties": 0.04,
+    "human_shields": 0.01,
+    "weapons_procurement": 0.13,
+    "resistance_framing": 8.75
+  },
+  "channel_14_he": {
+    "total_words": 2356822,
+    "terror_framing": 1.51,
+    "civilian_casualties": 0.14,
+    "human_shields": 0.0,
+    "weapons_procurement": 0.03,
+    "resistance_framing": 0.0
+  },
+  "cnn_en": {
+    "total_words": 5221958,
+    "terror_framing": 0.19,
+    "civilian_casualties": 0.01,
+    "human_shields": 0.0,
+    "weapons_procurement": 0.02,
+    "resistance_framing": 0.03
+  },
+  "iltv_en": {
+    "total_words": 356931,
+    "terror_framing": 2.5,
+    "civilian_casualties": 0.03,
+    "human_shields": 0.04,
+    "weapons_procurement": 0.08,
+    "resistance_framing": 0.11
+  },
+  "lbci_ar": {
+    "total_words": 3864536,
+    "terror_framing": 0.1,
+    "civilian_casualties": 0.46,
+    "human_shields": 0.0,
+    "weapons_procurement": 0.0,
+    "resistance_framing": 0.1
+  },
+  "middle_east_eye_en": {
+    "total_words": 1546332,
+    "terror_framing": 0.33,
+    "civilian_casualties": 0.04,
+    "human_shields": 0.02,
+    "weapons_procurement": 0.05,
+    "resistance_framing": 0.14
+  },
+  "times_of_israel_en": {
+    "total_words": 269016,
+    "terror_framing": 1.14,
+    "civilian_casualties": 0.04,
+    "human_shields": 0.02,
+    "weapons_procurement": 0.1,
+    "resistance_framing": 0.05
+  },
+  "ynet_he": {
+    "total_words": 614055,
+    "terror_framing": 1.61,
+    "civilian_casualties": 0.14,
+    "human_shields": 0.0,
+    "weapons_procurement": 0.1,
+    "resistance_framing": 0.0
+  }
+}

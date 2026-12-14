@@ -13,7 +13,7 @@ export function BrandedText({
   className?: string;
 }) {
   return (
-    <span className={cn("contents", className)} aria-hidden="true">
+    <span className={cn("inline", className)} aria-hidden="true">
       {text.split("").map((character, index) =>
         character === "O" ? (
           <span key={index} className="brand-zero">

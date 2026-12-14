@@ -39,7 +39,9 @@ export function TerrorDensityGauge() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [hovered, setHovered] = useState<number | null>(null);
   const [dims, setDims] = useState({ w: 600, h: 260 });
-  const animRef = useRef(0);
+  const hoveredRef = useRef<number | null>(null);
+  const animCompleteRef = useRef(false);
+  const drawRef = useRef<((progress: number) => void) | null>(null);
   const progressRef = useRef(0);
   const rafRef = useRef<number>(0);
 
@@ -73,15 +75,8 @@ export function TerrorDensityGauge() {
     let start: number | null = null;
     const DURATION = 1200;
 
-    function draw(ts: number) {
-      if (!start) start = ts;
-      const elapsed = ts - start;
-      const t = Math.min(elapsed / DURATION, 1);
-      // ease out cubic
+    function draw(t: number) {
       const ease = 1 - Math.pow(1 - t, 3);
-      animRef.current = ease;
-      progressRef.current = ease;
-
       ctx!.clearRect(0, 0, W, H);
 
       // Grid lines
@@ -104,7 +99,7 @@ export function TerrorDensityGauge() {
         const x = 20 + barGap + i * (barW + barGap);
         const fullH = (src.terrorPct / MAX_PCT) * maxBarH;
         const animH = fullH * ease;
-        const isHov = hovered === i;
+        const isHov = hoveredRef.current === i;
 
         // Bar glow
         if (isHov) {
@@ -185,12 +180,29 @@ export function TerrorDensityGauge() {
         ctx!.textAlign = "center";
         ctx!.fillText("56×", midX, arrowY - 6);
       }
-
-      if (t < 1) rafRef.current = requestAnimationFrame(draw);
     }
 
-    rafRef.current = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(rafRef.current);
+    function animate(ts: number) {
+      start ??= ts;
+      const t = Math.min((ts - start) / DURATION, 1);
+      progressRef.current = t;
+      draw(t);
+      if (t < 1) rafRef.current = requestAnimationFrame(animate);
+      else animCompleteRef.current = true;
+    }
+
+    animCompleteRef.current = false;
+    drawRef.current = draw;
+    rafRef.current = requestAnimationFrame(animate);
+    return () => {
+      cancelAnimationFrame(rafRef.current);
+      drawRef.current = null;
+    };
+  }, [dims]);
+
+  useEffect(() => {
+    hoveredRef.current = hovered;
+    if (animCompleteRef.current) drawRef.current?.(progressRef.current);
   }, [dims, hovered]);
 
   function getHoverIndex(e: React.MouseEvent<HTMLCanvasElement>) {

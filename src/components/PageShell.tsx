@@ -1,6 +1,7 @@
 "use client";
 
 import { Navigation } from "@/components/Navigation";
+import { PageDecorations } from "@/components/fx/PageDecorations";
 import { ShaderBackdrop } from "@/components/fx/ShaderBackdrop";
 import { AnimatedASCIIFooter } from "@/components/fx/AnimatedASCIIFooter";
 
@@ -21,6 +22,7 @@ export function PageShell({
 }) {
   return (
     <main className="relative min-h-screen bg-background">
+      <PageDecorations />
       {backdrop !== "none" && (
         <ShaderBackdrop variant={backdrop} className="fixed inset-0" opacity={0.55} />
       )}

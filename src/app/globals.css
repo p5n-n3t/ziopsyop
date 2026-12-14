@@ -104,8 +104,6 @@ body {
   display: inline;
   color: var(--primary);
   letter-spacing: inherit;
-  font-variant-numeric: slashed-zero;
-  font-feature-settings: "zero" 1;
   margin: 0;
   padding: 0;
   text-shadow:

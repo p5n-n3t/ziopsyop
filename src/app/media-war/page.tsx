@@ -5,7 +5,7 @@ import { MediaWarContent } from "./MediaWarContent";
 export const metadata: Metadata = {
   title: "Part III — The Media Battlefield | ZIOPSYOP",
   description:
-    "Forensic comparison of Channel 14, Al-Manar, and Al Mayadeen coverage — what each outlet amplified, omitted, or framed across the 2023-2026 Lebanon-Israel media war.",
+    "1.47M messages across 20 multilingual sources. Forensic comparison of Israeli right-wing, centrist, Lebanese, and regional news channels — what each amplified, omitted, or framed in the Israel-Lebanon conflict.",
 };
 
 export default function MediaWarPage() {

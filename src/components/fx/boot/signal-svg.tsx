@@ -3,7 +3,7 @@
 import { useId } from 'react'
 
 /**
- * RATHBONE — high-polish SVG wordmark.
+ * SIGNAL — high-polish SVG wordmark.
  * Layer stack (back to front):
  *   1. Halo      — heavy gaussian red glow, slow breathing pulse
  *   2. Ghost R/B — chromatic aberration layers (red/cyan) drifting in opposition
@@ -15,7 +15,7 @@ import { useId } from 'react'
  * Entirely self-contained: all animation lives inside the SVG.
  */
 
-const WORD = 'RATHBONE'
+const WORD = 'SIGNAL'
 const VB_W = 760
 const VB_H = 150
 const TEXT_Y = 112
@@ -33,7 +33,7 @@ const textCommon = {
   lengthAdjust: 'spacingAndGlyphs' as const,
 }
 
-export function RathboneSvg({ className }: { className?: string }) {
+export function SignalSvg({ className }: { className?: string }) {
   const instanceId = useId().replace(/:/g, '')
   const fillId = `rb-fill-${instanceId}`
   const sheenId = `rb-sheen-${instanceId}`
@@ -47,7 +47,7 @@ export function RathboneSvg({ className }: { className?: string }) {
       viewBox={`0 0 ${VB_W} ${VB_H}`}
       className={className}
       role="img"
-      aria-label="RATHBONE"
+      aria-label="SIGNAL"
       style={{ display: 'block', width: '100%', height: 'auto', overflow: 'visible' }}
     >
       <defs>

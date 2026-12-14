@@ -10,3 +10,8 @@ users/
 .firecrawl/
 .vercel
 .env*
+output/media-bridge-exploration/
+scratch/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm

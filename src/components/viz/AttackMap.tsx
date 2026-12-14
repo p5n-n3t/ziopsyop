@@ -52,11 +52,11 @@ export function AttackMap({ events }: Props) {
       center: [33.85, 35.5],
       zoom: 8,
       zoomControl: true,
-      attributionControl: false,
     });
 
     L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
       maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
     }).addTo(map);
 
     const blueLineCoords: [number, number][] = [

@@ -74,10 +74,12 @@ export default function SynthesisPage() {
             <BrandedText text="03 — The Media Battlefield" />
           </h2>
           <p className="text-gray-300 leading-relaxed">
-            Part III places 46,555 indexed media events from Al-Manar, Al Mayadeen, and Channel 14
-            beside the Reddit record. It asks which events were amplified, reframed, or omitted,
-            while preserving missing observations as gaps rather than synthetic zeroes. This is the
-            transmission layer between battlefield events and the public story built around them.
+            Part III places 1.47 million indexed messages from 20 multilingual sources — including
+            Israeli right-wing, centrist, and public broadcasting channels alongside Lebanese and
+            regional outlets — beside the Reddit and Discord records. It measures terror-framing
+            density (21.6× gap between Channel 14 and Al-Manar, per word), civilian-casualty
+            coverage (10× gap), and event-level silence verified against UNIFIL-documented incidents.
+            Haaretz and Kan 11 prove the gap is editorial, not cultural.
           </p>
           <Link
             href="/media-war"

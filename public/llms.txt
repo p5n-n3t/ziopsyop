@@ -1,0 +1,61 @@
+# ZIOPSYOP — Signal From Noise
+
+> Open-source counter-propaganda platform documenting Israeli information operations through forensic media analysis, battlefield analytics, and community influence detection.
+
+## About
+
+ZIOPSYOP is a data-driven investigative platform that analyzes 1.47 million messages across 20 multilingual Telegram news channels (Arabic, Hebrew, English), the Forbidden Bromance Discord server, and Reddit archives to document how Israeli right-wing media systematically frames the Israel-Lebanon conflict differently than centrist Israeli, Lebanese, and international outlets.
+
+## Key Findings
+
+- Terror framing density: Israeli right-wing channels use terror-related keywords at 21.6x the rate of Lebanese Arabic outlets (per 1,000 words)
+- Civilian casualties coverage gap: 10x difference between Lebanese Arabic and Israeli Hebrew sources
+- Israeli centrist outlets (Haaretz) use terror framing at 1/3 the rate of right-wing outlets — proving the gap is editorial, not cultural
+- UNIFIL-documented events where 24 Lebanese civilians were killed received 0.1% coverage from Israeli Hebrew sources vs 6.4% from Lebanese Arabic sources
+
+## Three Investigation Parts
+
+### Part I — The Manufactured Friend
+Analysis of r/ForbiddenBromance subreddit and Forbidden Bromance Discord: vote anomalies, synchronized activity, narrative convergence, and behavioral fingerprints consistent with coordinated influence operations.
+
+### Part II — The Most Moral Army
+Battlefield analytics: 1,049 documented strikes, 52 Merkava tanks destroyed, 15,000:1 cost asymmetry, IHL compliance analysis, double-tap pattern documentation, infrastructure destruction audit.
+
+### Part III — The Media Battlefield
+Cross-platform media framing analysis across 20 sources in 5 languages. Terror framing spectrum, UNIFIL-verified event coverage gaps, source silence detection, temporal community propagation analysis.
+
+## Pages
+
+- [Home](https://ziopsyop.me/) — Gateway to all three investigation parts
+- [The Operation](https://ziopsyop.me/part-i) — Part I: Reddit and Discord influence analysis
+- [PSYOP Analysis](https://ziopsyop.me/analysis) — Detailed behavioral forensics
+- [The Dossier](https://ziopsyop.me/forensics) — User-level evidence profiles
+- [Control Group](https://ziopsyop.me/control) — Baseline comparison analysis
+- [The Scorecard](https://ziopsyop.me/battlefield) — Part II: Battlefield analytics dashboard
+- [Attack Map](https://ziopsyop.me/map) — Geolocated strike visualization
+- [Vision Model](https://ziopsyop.me/vision-model) — Computer vision analysis of campaign footage
+- [Media War](https://ziopsyop.me/media-war) — Part III: 20-source media framing comparison
+- [The Verdict](https://ziopsyop.me/synthesis) — Cross-part synthesis and conclusions
+- [Combat Archive](https://ziopsyop.me/evidence) — Primary evidence gallery
+- [Source Ledger](https://ziopsyop.me/sources) — All referenced sources with URLs
+- [Objections](https://ziopsyop.me/counter-arguments) — Counter-arguments and responses
+- [About](https://ziopsyop.me/about) — Project background and methodology
+
+## Data Sources
+
+- 14 Lebanese and Israeli Telegram news channels (Oct 2022 — Dec 2026)
+- 6 regional/international Telegram news channels
+- Forbidden Bromance Discord server (21 channels, 95,607 messages)
+- Reddit Arctic Shift archives (r/ForbiddenBromance, r/lebanon, r/lebanese)
+- UNIFIL operational reports
+- Amnesty International Lebanon documentation
+- OCHA humanitarian data
+- B'Tselem casualty database
+
+## Methodology
+
+All analysis is keyword-based with per-1,000-word normalization to control for message length variation. Findings describe patterns in the analyzed Telegram channel ecosystem. The analysis cannot prove intentional coordination from framing differences alone — it documents measurable framing gaps and coverage asymmetries that are consistent with, but do not conclusively prove, coordinated information operations.
+
+## Contact
+
+Website: https://ziopsyop.me

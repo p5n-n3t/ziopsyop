@@ -14,7 +14,7 @@ import { CedarTree } from './cedar-tree'
  * — the Star of David at its centre shatters into flying chars while the
  *   flag dissolves, and the Lebanese cedar starts growing in its place
  * — the blinking ASCII eye rises above it
- * — the creed: WE ARE RATHBONE in live multicoloured ASCII lettering,
+ * — the creed: COUNTER SIGNAL in live multicoloured ASCII lettering,
  *   with "EXPOSING ZIONIST PROPAGANDA BY NOTICING" beneath it
  */
 
@@ -313,27 +313,27 @@ export function ClosingScene({ getT }: { getT: () => number }) {
 
         {isCreed && (
           <div
-            className="flex w-full max-w-6xl flex-col items-center gap-3 sm:gap-5"
+            className="flex w-full max-w-[min(100vw,72rem)] overflow-hidden flex-col items-center gap-3 sm:gap-5"
             style={{
               opacity: creedExit ? 0 : 1,
               transform: creedExit ? 'scale(1.04)' : 'scale(1)',
               transition: 'opacity 0.35s ease, transform 0.35s ease',
             }}
           >
-            {/* WE ARE — live multicoloured ASCII */}
-            <div className="h-[7vh] w-full max-w-md sm:h-[9vh]">
+            {/* COUNTER — live multicoloured ASCII */}
+            <div className="h-[7vh] w-full overflow-hidden max-w-md sm:h-[9vh]">
               <AsciiWordmark
-                words={['WE', 'ARE']}
+                words={['COUNTER']}
                 getT={getT}
                 startAt={CLOSING_T.creedType}
                 maxCell={10}
               />
             </div>
 
-            {/* RATHBONE — the emphasis lockup, larger and hotter */}
-            <div className="h-[13vh] w-full sm:h-[17vh]">
+            {/* SIGNAL — the emphasis lockup, larger and hotter */}
+            <div className="h-[13vh] w-full max-w-[100vw] overflow-hidden sm:h-[17vh]">
               <AsciiWordmark
-                words={['RATHBONE']}
+                words={['SIGNAL']}
                 emphasisWord={0}
                 getT={getT}
                 startAt={CLOSING_T.creedType + 0.55}

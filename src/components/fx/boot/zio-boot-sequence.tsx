@@ -53,7 +53,7 @@ const PHASE_TONE: Record<string, 'mint' | 'amber' | 'red' | 'violet'> = {
  * The full 53-second ZioPSYOP boot sequence:
  * 10.5s silent intro (blinking eye + cinematic phrases + Star of David formation),
  * the six-phase forensic storyboard, then the closing act —
- * ASCII flag → star shatter → the eye returns → WE ARE RATHBONE —
+ * ASCII flag → star shatter → the eye returns → COUNTER SIGNAL —
  * ending in a CRT knob power-off.
  */
 export function ZioBootSequence({
@@ -203,8 +203,7 @@ export function ZioBootSequence({
     >
       <p className="sr-only">
         ZioPSYOP forensic investigation: subreddit narratives, battlefield records, and media
-        narratives are reconstructed as one evidence system. We are Rathbone — exposing Zionist
-        propaganda by noticing.
+        narratives are reconstructed as one evidence system. We document Israeli information operations.
       </p>
 
       {/* everything visual lives inside the CRT tube; it collapses on power-off */}
@@ -256,7 +255,7 @@ export function ZioBootSequence({
             <AsciiEye aperture={1} cols={56} rows={19} fontSize="clamp(7px, 1.1vw, 12px)" />
             <div className="flex flex-col items-center gap-2 text-center">
               <p className="font-mono text-sm font-bold uppercase tracking-[0.2em] text-foreground">
-                WE ARE <span className="zio-red">RATHBONE</span>
+                COUNTER <span className="zio-red">SIGNAL</span>
               </p>
               <p className="font-sans text-sm text-muted-foreground">
                 Exposing Zionist propaganda by noticing.

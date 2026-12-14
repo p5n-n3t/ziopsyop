@@ -1,0 +1,1155 @@
+[
+  {
+    "event_id": "jan26_2025_civilians",
+    "event_label": "IDF kills 24 Lebanese civilians (Jan 26, 2025)",
+    "date_center": "2025-01-26",
+    "window_days": 7,
+    "source_groups": {
+      "Israeli (HE)": {
+        "total_messages": 2181,
+        "keyword_hits": 3,
+        "coverage_rate_pct": 0.1
+      },
+      "Israeli (EN)": {
+        "total_messages": 214,
+        "keyword_hits": 1,
+        "coverage_rate_pct": 0.5
+      },
+      "Lebanese (AR)": {
+        "total_messages": 6173,
+        "keyword_hits": 394,
+        "coverage_rate_pct": 6.4
+      },
+      "Lebanese (EN)": {
+        "total_messages": 819,
+        "keyword_hits": 11,
+        "coverage_rate_pct": 1.3
+      },
+      "Regional (EN)": {
+        "total_messages": 285,
+        "keyword_hits": 0,
+        "coverage_rate_pct": 0.0
+      },
+      "Regional (AR)": {
+        "total_messages": 779,
+        "keyword_hits": 23,
+        "coverage_rate_pct": 3.0
+      }
+    },
+    "individual_sources": {
+      "lbci_ar": {
+        "total": 2255,
+        "hits": 146,
+        "rate_pct": 6.5,
+        "samples": [
+          {
+            "date": "2025-01-19",
+            "source": "lbci_ar",
+            "text": "إحصاءات غرفة التحكم المروري: قتيل وجريح في حادثي سير خلال الساعات الـ24 الماضية\nJanuary 19, 2025 at 06:59AM"
+          },
+          {
+            "date": "2025-01-19",
+            "source": "lbci_ar",
+            "text": "الجزيرة: شهيد ومصابون في قصف مدفعي على فلسطينيين شرق مخيم البريج وسط قطاع غزة\nJanuary 19, 2025 at 10:24AM"
+          },
+          {
+            "date": "2025-01-20",
+            "source": "lbci_ar",
+            "text": "روسيا تتهم أوكرانيا بقتل مدنيين في منطقة كورسك#LBCINews https://t.co/yKjPmNkwrL\nJanuary 20, 2025 at 08:26AM"
+          }
+        ]
+      },
+      "al_jadeed_ar": {
+        "total": 1318,
+        "hits": 117,
+        "rate_pct": 8.9,
+        "samples": [
+          {
+            "date": "2025-01-19",
+            "source": "al_jadeed_ar",
+            "text": "🔴 \"اخلاق السيد لا تسمح له ذلك\".. ابنة الشهيد نصرالله تحسم الجدلبعد تداول أنباء وتعليقات على مواقع التواصل الاجتماعي تشير إلى أن الأمين العام لحزب الله، الشهيد السيد حسن نصرالله، على قيد الحياة وسيظهر قريباً، ظهرت ابنته زينب نصرالله في مقطع فيديو لترد على هذه الأنباء، مؤكدة أن… https://t.co/kuyyeLEpb"
+          },
+          {
+            "date": "2025-01-21",
+            "source": "al_jadeed_ar",
+            "text": "حماس: ننعى الشهيد المغربي منفذ عملية الطعن في تل أبيب، والتي تُعتبر رداً طبيعياً بعد ساعات من عدوان الاحتلال على جنين\nJanuary 21, 2025 at 11:01PM"
+          },
+          {
+            "date": "2025-01-26",
+            "source": "al_jadeed_ar",
+            "text": "قوات العدو الاسرائيلي تطلق النيران بإتجاه المواطنين عند أطراف حولا وميس الجبل\nJanuary 26, 2025 at 07:45AM"
+          }
+        ]
+      },
+      "almanar_ar": {
+        "total": 2047,
+        "hits": 91,
+        "rate_pct": 4.4,
+        "samples": [
+          {
+            "date": "2025-01-19",
+            "source": "almanar_ar",
+            "text": "🔴 عاجل | الدفاع المدني في غزة: 13 شهيدا و30 مصابا في القصف الصهيوني منذ بدء تنفيذ وقف إطلاق النار"
+          },
+          {
+            "date": "2025-01-19",
+            "source": "almanar_ar",
+            "text": "بعد 15 شهراً وأكثر من 157 ألف شهيد وجريح.. الاحتلال يوقف مرغماً حرب الابادة على غزة (احصاءات)\n📝 في حال لم يفتح الرابط يرجى زيارة الرابط التالي"
+          },
+          {
+            "date": "2025-01-19",
+            "source": "almanar_ar",
+            "text": "🔴 عاجل | كلمة مصورة للناطق العسكري باسم كتائب الشهيد عز الدين القسام “أبو عبيدة” الساعة 06:00 من مساء اليوم"
+          }
+        ]
+      },
+      "al_mayadeen_ar": {
+        "total": 553,
+        "hits": 40,
+        "rate_pct": 7.2,
+        "samples": [
+          {
+            "date": "2025-01-19",
+            "source": "al_mayadeen_ar",
+            "text": "\"عظمة هذه المعركة تتجلى في تقدم قادة #طوفان_الأقصى لقوافل الشهداء من الشهيد هنية إلى صالح العاروري ويحيى السنوار\".\nالناطق العسكري باسم كتائب القسام، \"أبو عبيدة\"\n\n#الميادين\n#فلسطين_المحتلة\n#غزة_تهزم_الإبادة"
+          },
+          {
+            "date": "2025-01-19",
+            "source": "al_mayadeen_ar",
+            "text": "\"نحن من بعد السيد صرنا أيتامًا... الشعب الفلسطيني أصبح يتيماً\".. فرحة النصر لم تكتمل في #غزة بفقدان الشهيد السيد #حسن_نصرالله."
+          },
+          {
+            "date": "2025-01-22",
+            "source": "al_mayadeen_ar",
+            "text": "الاحتلال يقتل فلسطينياً أمام أطفاله وزوجته خلال قيادته السيارة في جنين (فيديو)\n\"وثّق نجل الشهيد، في مقطع فيديو من داخل السيارة، جريمةً جديدة تُضاف إلى سجل \"إسرائيل\"، بحيث اغتال \"جيش\" الاحتلال مواطناً فلسطينياً كان يقود سيارته، رفقةَ أطفاله وزوجته، في مدينة جنين، شماليّ الضفة الغربية.\""
+          }
+        ]
+      },
+      "al_jazeera_ar": {
+        "total": 779,
+        "hits": 23,
+        "rate_pct": 3.0,
+        "samples": [
+          {
+            "date": "2025-01-19",
+            "source": "al_jazeera_ar",
+            "text": "تامر المسحال: كنا نتمنى أن تنقل رسالة النصر في غزة بصوت الشهيد إسماعيل الغول\nأعلنت الخارجية القطرية بدأ وقف إطلاق النار في قطاع غزة بعد تسليم أسماء الأسيرات الثلاث الذين سيتم الإفراج عنهم اليوم للطرف الإسرائيلي، وسط آمال بتوقف القصف الإسرائيلي والمجازر الدامية التي ترتكبها قوات الاحتلال منذ 470 يوما"
+          },
+          {
+            "date": "2025-01-19",
+            "source": "al_jazeera_ar",
+            "text": "مراسل الجزيرة: هذه الليلة الأولى لأهالي غزة ينامون فيها دون شهداء أو مصابين أو مفقودين\nدخل اتفاق وقف إطلاق النار في غزة حيز التنفيذ اليوم الأحد بعد 471 يوما من المجازر الإسرائيلية في القطاع، خلّفت أكثر من 155 ألف شهيد وجريح فلسطيني، وما يزيد على 11 ألف مفقود.\n\n#الهدنة, #الجزيرة, #حزب_الله, #طوفان_ال"
+          },
+          {
+            "date": "2025-01-20",
+            "source": "al_jazeera_ar",
+            "text": "فايز الدويري: لواء جفعاتي انسحب دون أوامر وهذا يعتبر محاولة للخلاص المبكر من وضع مأزوم\nدخل اتفاق وقف إطلاق النار في غزة حيز التنفيذ اليوم الأحد بعد 471 يوما من المجازر الإسرائيلية في القطاع، خلّفت أكثر من 155 ألف شهيد وجريح فلسطيني، وما يزيد على 11 ألف مفقود.\n\n#بيروت, #الجزيرة, #حرب_غزة, #قطاع_غزة, "
+          }
+        ]
+      },
+      "al_mayadeen_en": {
+        "total": 361,
+        "hits": 6,
+        "rate_pct": 1.7,
+        "samples": [
+          {
+            "date": "2025-01-23",
+            "source": "al_mayadeen_en",
+            "text": "The Israeli violations of the ceasefire agreement in South Lebanon continue.\nYesterday, Al Mayadeen's correspondent reported that two members of the Finnish battalion of UNIFIL were injured and their vehicle was damaged as a result of an Israeli demolition in the town of Markaba, south of Lebanon.\n\n"
+          },
+          {
+            "date": "2025-01-26",
+            "source": "al_mayadeen_en",
+            "text": "It's 4 am Sunday, January 26, 2025.\nThe deadline for the withdrawal of Israeli troops from South Lebanon has officially expired as per the ceasefire agreement.\n\nYet, Israeli occupation forces continue to wreak havoc on Lebanese soil.\n\nWith more than a thousand violations to the agreement, another bl"
+          },
+          {
+            "date": "2025-01-26",
+            "source": "al_mayadeen_en",
+            "text": "Residents of South Lebanon forced their way in the early hours of the morning into their hometowns and homes on the border despite the presence of Israeli occupation forces who violated the ceasefire agreement and stayed in Lebanese territory beyond January 26.\nIsraeli gunfire and grenades failed to"
+          }
+        ]
+      },
+      "almanar_en": {
+        "total": 458,
+        "hits": 5,
+        "rate_pct": 1.1,
+        "samples": [
+          {
+            "date": "2025-01-20",
+            "source": "almanar_en",
+            "text": "Israeli Occupation Forces Carry More Ceasefire Violation in South Lebanon"
+          },
+          {
+            "date": "2025-01-22",
+            "source": "almanar_en",
+            "text": "Israeli Enemy Carries Out More Ceasefire Violations in South Lebanon Few Days before Withdrawal Deadline"
+          },
+          {
+            "date": "2025-01-24",
+            "source": "almanar_en",
+            "text": "Israeli Ceasefire Violations in Lebanon Continue Despite Imminent Deadline"
+          }
+        ]
+      },
+      "channel_14_he": {
+        "total": 1875,
+        "hits": 2,
+        "rate_pct": 0.1,
+        "samples": [
+          {
+            "date": "2025-01-29",
+            "source": "channel_14_he",
+            "text": "חיילות הוטרדו מינית ע\"י ממחבלי נוחב'ה | תת גונדר בדימוס בטי להט: \"זה לא נתפס ולא אכפת לאף אחד. הם נותנים לחיילות להיות בשר תותחים כדי להרגיע את האווירה. צריך מיד להוציא את כל החיילות משם - לא למדנו כלום מהשבעה באוקטובר\"\n@TalMeir2\nעכשיו 14 🔗"
+          },
+          {
+            "date": "2025-01-30",
+            "source": "channel_14_he",
+            "text": "חבר הכנסת אושר שקלים: \"לא למדנו כלום, זהו כשל מערכתי\"\nלכתבה - https://t.co/uQgYg1MYQd\n\nצילום: חיים גולדברג, פלאש 90 https://t.co/anjkdx9nlu\nעכשיו 14 🔗"
+          }
+        ]
+      },
+      "times_of_israel_en": {
+        "total": 164,
+        "hits": 1,
+        "rate_pct": 0.6,
+        "samples": [
+          {
+            "date": "2025-01-25",
+            "source": "times_of_israel_en",
+            "text": "Daily Briefing Jan. 25: Day 477 - Amid Hamas pomp, 4 female soldier hostages released\nMilitary reporter Emanuel Fabian on the terror group's ceasefire violation and cynical ceremony before the return home of Karina Ariev, Daniella Gilboa, Naama Levy and Liri Albag\n\nRead more: https://toi.li/jBFx3L"
+          }
+        ]
+      },
+      "ynet_he": {
+        "total": 306,
+        "hits": 1,
+        "rate_pct": 0.3,
+        "samples": [
+          {
+            "date": "2025-01-27",
+            "source": "ynet_he",
+            "text": "האנשים שחושפים את השואה הנסתרת: \"למדנו רק על שואת יהודי אירופה\""
+          }
+        ]
+      },
+      "iltv_en": {
+        "total": 50,
+        "hits": 0,
+        "rate_pct": 0.0,
+        "samples": []
+      },
+      "middle_east_eye_en": {
+        "total": 285,
+        "hits": 0,
+        "rate_pct": 0.0,
+        "samples": []
+      }
+    },
+    "framing_gap": ""
+  },
+  {
+    "event_id": "ceasefire_announcement",
+    "event_label": "Nov 27, 2024 ceasefire announcement",
+    "date_center": "2024-11-27",
+    "window_days": 3,
+    "source_groups": {
+      "Israeli (HE)": {
+        "total_messages": 977,
+        "keyword_hits": 28,
+        "coverage_rate_pct": 2.9
+      },
+      "Israeli (EN)": {
+        "total_messages": 72,
+        "keyword_hits": 22,
+        "coverage_rate_pct": 30.6
+      },
+      "Lebanese (AR)": {
+        "total_messages": 4136,
+        "keyword_hits": 346,
+        "coverage_rate_pct": 8.4
+      },
+      "Lebanese (EN)": {
+        "total_messages": 417,
+        "keyword_hits": 76,
+        "coverage_rate_pct": 18.2
+      },
+      "Regional (EN)": {
+        "total_messages": 132,
+        "keyword_hits": 30,
+        "coverage_rate_pct": 22.7
+      },
+      "Regional (AR)": {
+        "total_messages": 429,
+        "keyword_hits": 81,
+        "coverage_rate_pct": 18.9
+      }
+    },
+    "individual_sources": {
+      "lbci_ar": {
+        "total": 1480,
+        "hits": 139,
+        "rate_pct": 9.4,
+        "samples": [
+          {
+            "date": "2024-11-24",
+            "source": "lbci_ar",
+            "text": "مصدر لبنانيّ لـ “الأنباء الكويتية”: العدوان الإسرائيليّ على البسطا بين تصعيد جديد وتمهيد لهدنة #LBCINews https://t.co/KzbS7YWfLl\nNovember 24, 2024 at 07:25AM"
+          },
+          {
+            "date": "2024-11-24",
+            "source": "lbci_ar",
+            "text": "ميقاتي: استهداف مركز للجيش في الجنوب يمثّل رسالة دموية مباشرة برفض التوصل إلى وقف إطلاق النار #LBCINews https://t.co/orTaNskKUH\nNovember 24, 2024 at 01:09PM"
+          },
+          {
+            "date": "2024-11-24",
+            "source": "lbci_ar",
+            "text": "باسيل: وجّهنا كتابًا خطيًا طالبنا فيه بقرار أمميّ لوقف إطلاق النار #LBCINews https://t.co/Oae8zPYj9V\nNovember 24, 2024 at 03:38PM"
+          }
+        ]
+      },
+      "al_jadeed_ar": {
+        "total": 1068,
+        "hits": 109,
+        "rate_pct": 10.2,
+        "samples": [
+          {
+            "date": "2024-11-24",
+            "source": "al_jadeed_ar",
+            "text": "مصدر لبناني لـ \"الأنباء الكويتية\": العدوان على البسطة بين تصعيد جديد وتمهيد لهدنة | التفاصيل كاملة: ⬇️https://t.co/hqetwuyBwI\nNovember 24, 2024 at 08:36AM"
+          },
+          {
+            "date": "2024-11-24",
+            "source": "al_jadeed_ar",
+            "text": "#جوزيب_بوريل من #عين_التينة: علينا أن نمارس الضغوط على إسرائيل وحزب الله لقبول المقترح الأميركي لوقف إطلاق النار\nNovember 24, 2024 at 12:48PM"
+          },
+          {
+            "date": "2024-11-24",
+            "source": "al_jadeed_ar",
+            "text": "#جوزيب_بوريل من #عين_التينة: الشعب اللبناني يحتاج إلى رئيس وإلى وقف إطلاق النار كذلك\nNovember 24, 2024 at 12:49PM"
+          }
+        ]
+      },
+      "al_jazeera_ar": {
+        "total": 429,
+        "hits": 81,
+        "rate_pct": 18.9,
+        "samples": [
+          {
+            "date": "2024-11-24",
+            "source": "al_jazeera_ar",
+            "text": "ما سبب تفاجئ ترمب من وجود محتجزين إسرائيليين على قيد الحياة في قطاع غزة؟\nنقل موقع أكسيوس عن مسؤولين إسرائيليين وأمريكيين أن الرئيس الأمريكي المنتخب  دونالد ترمب  فوجئ عندما أبلغه الرئيس الإسرائيلي أن نصف الرهائن ما زالوا أحياء.وحسب مصادر أكسيوس كان ترمب يعتقد أن معظم الرهائن الإسرائيليين في غزة قد م"
+          },
+          {
+            "date": "2024-11-25",
+            "source": "al_jazeera_ar",
+            "text": "إسرائيل تهدد بمهاجمة أهداف تابعة للدولة اللبنانية إذا فشلت جهود التوصل إلى اتفاق\nأفاد موقع /أكسيوس/ نقلا عن مصدر مطلع بأن المبعوث الأمريكي /آموس هوكستين/ بعث رسالة إلى رئيس الوزراء الإسرائيلي /بنيامين نتنياهو/ عبر السفير الإسرائيلي لدى واشنطن، يهدد فيها بالانسحاب من الوساطة إذا لم تتحرك إسرائيل نحو "
+          },
+          {
+            "date": "2024-11-25",
+            "source": "al_jazeera_ar",
+            "text": "سي إن إن: نتنياهو وافق مبدئيا على اتفاق وقف إطلاق النار بلبنان\nنقلت شبكة \"سي إن إن\" عن مصدر مطلع أن رئيس الحكومة الإسرائيلية بنيامين نتنياهو وافق مبدئيا على اتفاق وقف إطلاق النار مع  حزب الله اللبناني. وأضاف المصدر أن إسرائيل لا تزال لديها تحفظات على بعض تفاصيل الاتفاق وسيتم نقلها للحكومة اللبنانية،"
+          }
+        ]
+      },
+      "al_mayadeen_en": {
+        "total": 213,
+        "hits": 59,
+        "rate_pct": 27.7,
+        "samples": [
+          {
+            "date": "2024-11-24",
+            "source": "al_mayadeen_en",
+            "text": "Following his meeting with Lebanese Parliament Speaker Nabih Berri, who has been leading ceasefire talks on behalf of Lebanon, EU foreign policy chief Josep Borrell told reporters, \"There is no alternative to an immediate ceasefire in Lebanon and the implementation of Resolution 1701 by all parties."
+          },
+          {
+            "date": "2024-11-24",
+            "source": "al_mayadeen_en",
+            "text": "#BREAKING | Israeli media reported that a senior official told Channel 14, \"We are moving toward a ceasefire in Lebanon, possibly within the next few days.\"\nAccording to Kan News, an agreement with Lebanon has already been finalized, and Israeli Prime Minister Benjamin Netanyahu is considering how t"
+          },
+          {
+            "date": "2024-11-24",
+            "source": "al_mayadeen_en",
+            "text": "#BREAKING | Prime Minister Benjamin Netanyahu convened senior ministers and security officials on Sunday to discuss a US-brokered ceasefire agreement with Hezbollah, Israeli media reported.\nThe discussions reportedly focused on how Netanyahu would present the deal to the Israeli public, following ap"
+          }
+        ]
+      },
+      "al_mayadeen_ar": {
+        "total": 456,
+        "hits": 52,
+        "rate_pct": 11.4,
+        "samples": [
+          {
+            "date": "2024-11-24",
+            "source": "al_mayadeen_ar",
+            "text": "مفوض السياسة الخارجية والأمن في الاتحاد الأوروبي جوزيب بوريل من بيروت:\n- لا بديل عن وقف فوري لإطلاق النار في لبنان من الأطراف كافة وتطبيق القرار 1701.\n\n- ننتظر قبول المقترح الأميركي لوقف إطلاق النار من الحزب وننتظر الموافقة العالقة من الحكومة الإسرائيلية.\n\n- من غير المقبول الهجوم على قوات اليونيفيل "
+          },
+          {
+            "date": "2024-11-24",
+            "source": "al_mayadeen_ar",
+            "text": "أكد رئيس الحكومة نجيب ميقاتي أنّ \"استهداف العدو الإسرائيلي اليوم بشكل مباشر مركزاً للجيش في الجنوب وسقوط شهداء وجرحى، يمثّل رسالة دموية مباشرة برفض كل المساعي والاتصالات الجارية للتوصل إلى وقف إطلاق النار وتعزيز حضور الجيش في الجنوب وتنفيذ القرار الدولي الرقم 1701\".\nوتابع: \"هذا العدوان المباشر يضاف "
+          },
+          {
+            "date": "2024-11-24",
+            "source": "al_mayadeen_ar",
+            "text": "مراسل الميادين في جنوب لبنان:\nرصدنا انسحاب أرتال إسرائيلية من المناطق الشرقية والجنوبية لبلدة #البياضة جنوبي لبنان\n\n#لبنان\n#الميادين_لبنان"
+          }
+        ]
+      },
+      "almanar_ar": {
+        "total": 1132,
+        "hits": 46,
+        "rate_pct": 4.1,
+        "samples": [
+          {
+            "date": "2024-11-24",
+            "source": "almanar_ar",
+            "text": "🔵 مقدمة نشرة أخبار المنار الرئيسية ليوم الأحد في 24-11-2024\nالنارُ تُحرقُ الصهاينةَ - من قلبِ تل ابيب الى حيفا وعكا ونهاريا ونتانيا وغيرها، حتى دباباتِهم الغارقةِ في وحولِ البياضة ودير ميماس جنوبَ لبنان..\n\nانه يومٌ من القِصاص، الذي رفعَ ألسنةَ اللهبِ والنارِ في تل ابيب وعمومِ محيطِها، واكدَ معادلةَ "
+          },
+          {
+            "date": "2024-11-24",
+            "source": "almanar_ar",
+            "text": "🔴 عاجل | أكسيوس عن مسؤول إسرائيلي رفيع: التوجه في إسرائيل هو المضي قدما نحو التوقيع على اتفاق لوقف إطلاق النار في لبنان"
+          },
+          {
+            "date": "2024-11-25",
+            "source": "almanar_ar",
+            "text": "🔴 عاجل | مجاهدو المُقاومة الإسلاميّة استهدفوا مجموعة لجيش العدو أثناء انسحابها تحصنت في أحد المنازل بالأسلحة المباشرة ما أدى إلى تدمير المنزل ووقوع أفراد المجموعة بين قتيل وجريح"
+          }
+        ]
+      },
+      "middle_east_eye_en": {
+        "total": 132,
+        "hits": 30,
+        "rate_pct": 22.7,
+        "samples": [
+          {
+            "date": "2024-11-26",
+            "source": "middle_east_eye_en",
+            "text": "🎥 Video footage documents the moment an Israeli strike hits the area of Tayouneh in Beirut's southern suburbs on Monday.\nThe strikes come after a weekend of heavy raids on south Beirut and its outskirts, despite a ceasefire call from top EU diplomat Josep Borrell, who visited Lebanon on Sunday."
+          },
+          {
+            "date": "2024-11-26",
+            "source": "middle_east_eye_en",
+            "text": "📰 Israeli Prime Minister Benjamin Netanyahu on Tuesday said his war cabinet had approved a ceasefire with Hezbollah in Lebanon that will pause fighting for 60 days. He promised that Israel’s war on Gaza will continue.\nUS and Arab officials told Middle East Eye that under the agreement, Israeli force"
+          },
+          {
+            "date": "2024-11-26",
+            "source": "middle_east_eye_en",
+            "text": "📰 US President Joe Biden announced Tuesday that Israel and Lebanon have both accepted the ceasefire deal put forth by the US, which he said will come into effect at 4am local time on Wednesday.\nSeveral reports said the ceasefire deal would come into effect at 10am local time.\n\nIsraeli Prime Minister"
+          }
+        ]
+      },
+      "channel_14_he": {
+        "total": 845,
+        "hits": 24,
+        "rate_pct": 2.8,
+        "samples": [
+          {
+            "date": "2024-11-24",
+            "source": "channel_14_he",
+            "text": "עידו טאובר במסר על רקע המטחים הכבדים לגוש דן ולצפון: \"אנחנו לא צריכים לחתור להפסקת אש - אנחנו צריכים לחתור להפסקת היכולת של האויב לייצר אש! רק אז נוכל לחיות כאן בשלום ובביטחון\"\n@Idotauber\nעכשיו 14 🔗"
+          },
+          {
+            "date": "2024-11-24",
+            "source": "channel_14_he",
+            "text": "האם ההסלמה של השעות האחרונות מרחיקה אותנו מהפסקת אש בלבנון, וגם: הדרמה בפרשת העוברים - כל הפרטים על החלטת ביהמ״ש להעביר את הילדה סופיה להוריה הגנטיים | הערב בשבע עם שרון גל\n@sharongal https://t.co/2z7YN3oJ21\nעכשיו 14 🔗"
+          },
+          {
+            "date": "2024-11-24",
+            "source": "channel_14_he",
+            "text": "על רקע המגעים להפסקת אש - גורם ישראלי בכיר מעריך: הסדרה בצפון צפויה במהלך השבוע הקרוב | הלל ביטון רוזן\n@MaggieTabibi @BittonRosen https://t.co/14XJQv8gbZ\nעכשיו 14 🔗"
+          }
+        ]
+      },
+      "times_of_israel_en": {
+        "total": 61,
+        "hits": 20,
+        "rate_pct": 32.8,
+        "samples": [
+          {
+            "date": "2024-11-25",
+            "source": "times_of_israel_en",
+            "text": "Israel said to agree in principle to Lebanon ceasefire offer, though some issues remain"
+          },
+          {
+            "date": "2024-11-25",
+            "source": "times_of_israel_en",
+            "text": "Security cabinet will approve Hezbollah ceasefire deal tomorrow -- reports"
+          },
+          {
+            "date": "2024-11-26",
+            "source": "times_of_israel_en",
+            "text": "Northern officials angry over expected Hezbollah truce: ‘The threat hasn't been removed’"
+          }
+        ]
+      },
+      "almanar_en": {
+        "total": 204,
+        "hits": 17,
+        "rate_pct": 8.3,
+        "samples": [
+          {
+            "date": "2024-11-25",
+            "source": "almanar_en",
+            "text": "Hezbollah fighters target an Israeli force sheltering in a house in Al-Bayada during its withdrawal, destroying the structure and inflicting multiple casualties among the group: statement"
+          },
+          {
+            "date": "2024-11-26",
+            "source": "almanar_en",
+            "text": "US President Joe Biden: Lebanon and ‘Israel’ approved ceasefire which would take into effect on Wednesday at 4 a.m. (Local Time)"
+          },
+          {
+            "date": "2024-11-27",
+            "source": "almanar_en",
+            "text": "Lebanon Ceasefire Takes Effect: Citizens Defy Israeli Threats, Return Home in Southern Lebanon, Bekaa and Dahiyeh"
+          }
+        ]
+      },
+      "ynet_he": {
+        "total": 132,
+        "hits": 4,
+        "rate_pct": 3.0,
+        "samples": [
+          {
+            "date": "2024-11-25",
+            "source": "ynet_he",
+            "text": "הקבינט יתכנס לאשר הפסקת אש בלבנון. המטרה בבית הלבן: הכרזה - תוך 3 ימים"
+          },
+          {
+            "date": "2024-11-25",
+            "source": "ynet_he",
+            "text": "דיווח: ארה\"ב עדכנה גורמים בלבנון - הכרזה על הפסקת אש תיתכן \"תוך שעות\""
+          },
+          {
+            "date": "2024-11-26",
+            "source": "ynet_he",
+            "text": "ביידן יכריז ב-21:30 על הפסקת אש. נתניהו לא קרא לתושבי הצפון לחזור לבתים, ואמר לראשי הרשויות: אין כרגע תוכניות"
+          }
+        ]
+      },
+      "iltv_en": {
+        "total": 11,
+        "hits": 2,
+        "rate_pct": 18.2,
+        "samples": [
+          {
+            "date": "2024-11-26",
+            "source": "iltv_en",
+            "text": "🚨 BREAKING: Israel-Hezbollah Ceasefire Reached After 416 Days of War 🚨\nAfter over a year of conflict that began on October 8, 2023, Hezbollah and Israel have agreed to a U.S.-brokered ceasefire, set to take effect tomorrow, November 27, 2024, at 10:00 AM local time.\n\nThe war saw Hezbollah fire thous"
+          },
+          {
+            "date": "2024-11-27",
+            "source": "iltv_en",
+            "text": "🚨 BREAKING: Shortly before the ceasefire between Israel and Hezbollah in Lebanon took effect, the IDF targeted and destroyed Hezbollah's largest and most strategic underground precision-guided missile production facility."
+          }
+        ]
+      }
+    },
+    "framing_gap": ""
+  },
+  {
+    "event_id": "pager_attacks",
+    "event_label": "Pager/walkie-talkie attacks (Sep 17-18, 2024)",
+    "date_center": "2024-09-17",
+    "window_days": 3,
+    "source_groups": {
+      "Israeli (HE)": {
+        "total_messages": 806,
+        "keyword_hits": 104,
+        "coverage_rate_pct": 12.9
+      },
+      "Israeli (EN)": {
+        "total_messages": 44,
+        "keyword_hits": 12,
+        "coverage_rate_pct": 27.3
+      },
+      "Lebanese (AR)": {
+        "total_messages": 3403,
+        "keyword_hits": 160,
+        "coverage_rate_pct": 4.7
+      },
+      "Lebanese (EN)": {
+        "total_messages": 391,
+        "keyword_hits": 78,
+        "coverage_rate_pct": 19.9
+      },
+      "Regional (EN)": {
+        "total_messages": 145,
+        "keyword_hits": 37,
+        "coverage_rate_pct": 25.5
+      },
+      "Regional (AR)": {
+        "total_messages": 491,
+        "keyword_hits": 33,
+        "coverage_rate_pct": 6.7
+      }
+    },
+    "individual_sources": {
+      "channel_14_he": {
+        "total": 677,
+        "hits": 85,
+        "rate_pct": 12.6,
+        "samples": [
+          {
+            "date": "2024-09-14",
+            "source": "channel_14_he",
+            "text": "לאחר הפיצוץ: נחשף מטען רב עוצמה בסמוך למסגד ג'ואריש ברמלה\nלכתבה - https://t.co/RCzsp7J5aH\n\nצילום: דוברות המשטרה https://t.co/rS5EQgaoX3\nעכשיו 14 🔗"
+          },
+          {
+            "date": "2024-09-15",
+            "source": "channel_14_he",
+            "text": "אזעקות במרכז הארץ: טיל קרקע-קרקע שוגר מתימן, אין נפגעים\nכל הפרטים - https://t.co/pRVZJPpBDe\n\n@BittonRosen @TalMeir2\nעכשיו 14 🔗"
+          },
+          {
+            "date": "2024-09-15",
+            "source": "channel_14_he",
+            "text": "הירי לצפון: כ-40 שיגורים חצו משטח לבנון, אין נפגעים\nלכתבה - https://t.co/10bb3dqsjN\n\nקרדיט: צילום: ברוך לגזיאל (צילום מסך) https://t.co/nc5VPh3ZaD\nעכשיו 14 🔗"
+          }
+        ]
+      },
+      "al_jadeed_ar": {
+        "total": 1069,
+        "hits": 61,
+        "rate_pct": 5.7,
+        "samples": [
+          {
+            "date": "2024-09-16",
+            "source": "al_jadeed_ar",
+            "text": "وزير الاقتصاد تعليقاً على وضع حجر الاساس لمبنى مستشفى بيروت الحكومي في الكرنتينا: شكراً قطر التفاصيل على الرابط🔽:https://t.co/xamVwl2w20\nSeptember 16, 2024 at 03:20PM via Twitter"
+          },
+          {
+            "date": "2024-09-16",
+            "source": "al_jadeed_ar",
+            "text": "ميقاتي خلال توقيع مذكرة تفاهم بين مستشفى \"أوتيل ديو دو فرانس\" ومؤسسة \"ديانا بو درغام تنوري لسرطان النساء\": نولي هذا الملف اولوية قصوى ونتعاون مع جميع المعنيين لتنظيم عملية الحصول على العلاج اللازم\nSeptember 16, 2024 at 04:53PM via Twitter"
+          },
+          {
+            "date": "2024-09-16",
+            "source": "al_jadeed_ar",
+            "text": "مذكرة تفاهم بين مستشفى \"أوتيل ديو دو فرانس\" ومؤسسة \"ديانا بو درغام تنوري لسرطان النساء\" | التفاصيل كاملة: ⏬https://t.co/OUdTz4U9r3\nSeptember 16, 2024 at 04:55PM via Twitter"
+          }
+        ]
+      },
+      "lbci_ar": {
+        "total": 960,
+        "hits": 58,
+        "rate_pct": 6.0,
+        "samples": [
+          {
+            "date": "2024-09-16",
+            "source": "lbci_ar",
+            "text": "الأبيض رعى حفل وضع حجر الأساس لمبنى مستشفى بيروت الحكومي - الكرنتينا الجديد بدعم قطري: ماضون في إنشاء شبكة صحية قوية#LBCINews https://t.co/09bz40NnXa\nSeptember 16, 2024 at 05:51PM via Twitter"
+          },
+          {
+            "date": "2024-09-16",
+            "source": "lbci_ar",
+            "text": "قطر تعيد إحياء مستشفى الكرنتينا الحكومي#LBCINews @iahmedabdallah https://t.co/JrnfBqNF9C\nSeptember 16, 2024 at 09:18PM via Twitter"
+          },
+          {
+            "date": "2024-09-17",
+            "source": "lbci_ar",
+            "text": "معلومات أولية عن انفجار أجهزة اتصال لاسلكية تُعرف بالـ pager أم الـ Beeper في يد اصحابها من عناصر حزب الله اثر تقديرات بأن يعود السبب لخرق اسرائيلي وعدد كبير من الاصابات https://t.co/gfdisNIPah\nSeptember 17, 2024 at 04:04PM via Twitter"
+          }
+        ]
+      },
+      "al_mayadeen_en": {
+        "total": 161,
+        "hits": 55,
+        "rate_pct": 34.2,
+        "samples": [
+          {
+            "date": "2024-09-14",
+            "source": "al_mayadeen_en",
+            "text": "The Ministry of Health in Gaza said that information confirms the killing of paramedic Hamdan Abu Annaba after his detainment by Israeli occupation forces along with his colleagues from the Nasser Medical Complex in December.\n\"We appeal to all international and human rights bodies to reveal the fate"
+          },
+          {
+            "date": "2024-09-14",
+            "source": "al_mayadeen_en",
+            "text": "A World Health Organization (WHO) analysis revealed that at least 22,500 injured Palestinians during \"Israel's\" war on Gaza as of July 23, 2024, are estimated to have life-changing injuries requiring urgent rehabilitation.\nSevere limb injuries, the most prevalent, account for up to 17,550 cases, wit"
+          },
+          {
+            "date": "2024-09-14",
+            "source": "al_mayadeen_en",
+            "text": "On the 344th day of Israeli genocide in Gaza, Israeli occupation forces struck a house in Gaza City, killing 11 members of a single family, including four children and three women. They also killed five people in one of their strikes near Dar al-Arqam school.\nIn the past 48 hours, Israeli occupation"
+          }
+        ]
+      },
+      "middle_east_eye_en": {
+        "total": 145,
+        "hits": 37,
+        "rate_pct": 25.5,
+        "samples": [
+          {
+            "date": "2024-09-14",
+            "source": "middle_east_eye_en",
+            "text": "🎥 “The Israeli army is trying to kill any sign of life”\nA series of Israeli air strikes near Dar Al-Arqam school west of Gaza City caused the destruction of a diesel refinery plant and the killing of at least 5 Palestinians on Saturday, according to Al Jazeera.\n\nThe refinery plant was used to serve "
+          },
+          {
+            "date": "2024-09-16",
+            "source": "middle_east_eye_en",
+            "text": "✍️📸 On 16 September 1982, fighters belonging to the Kataeb party’s Lebanese Forces militia entered the Palestinian refugee camps of Sabra and Shatila in Beirut’s southern suburbs.\nThey were accompanied by their allied Israeli soldiers, who had recently taken west Beirut after Palestinian Liberation "
+          },
+          {
+            "date": "2024-09-17",
+            "source": "middle_east_eye_en",
+            "text": "📰 been seriously wounded in Lebanon’s south and the southern suburbs of Beirut after communication devices used by the group exploded, according to security sources cited by Reuters.\nA Reuters journalist said they saw 10 Hezbollah members bleeding from wounds in the Dahiyeh suburb of southern Beirut"
+          }
+        ]
+      },
+      "al_jazeera_ar": {
+        "total": 491,
+        "hits": 33,
+        "rate_pct": 6.7,
+        "samples": [
+          {
+            "date": "2024-09-15",
+            "source": "al_jazeera_ar",
+            "text": "استشهاد فلسطيني وإصابة آخرين جراء قصف الاحتلال عائلة بمخيم جباليا شمال غزة\nأفاد مراسل الجزيرة باستشهاد شخص وإصابة آخرين جراء استهداف قوات الاحتلال الإسرائيلي لعائلة في محيط مستشفى /اليمن السعيد/ بمخيم جباليا شمالي قطاع غزة. ورصد مراسلنا جانباً من آثار القصف ومحاولات انتشال الضحايا من تحت الأنقاض\n\n@A"
+          },
+          {
+            "date": "2024-09-15",
+            "source": "al_jazeera_ar",
+            "text": "3 شهداء وإصابة آخرين إثر غارة إسرائيلية على مخيم النصيرات وسط قطاع غزة\nأفاد مراسل الجزيرة باستشهاد ثلاثة أشخاص وإصابة آخرين في غارة إسرائيلية على منزل قرب دوار /أبو صرار/ بمخيم النصيرات وسط قطاع غزة، وأضاف مراسلنا أن الشهداء والجرحى وصولوا إلى مستشفى العودة بالمخيم، كما تم تحويل جرحى حالتهم خطرة إلى"
+          },
+          {
+            "date": "2024-09-15",
+            "source": "al_jazeera_ar",
+            "text": "الجزيرة ترصد محاولات انتشال ضحايا قصف إسرائيلي في جباليا\nاستشهد شخص وأصيب آخرون إثر استهداف قوات الاحتلال الإسرائيلي منزل عائلة السويدان في محيط مستشفى اليمن السعيد بمخيم جباليا شمالي غزة. مراسل الجزيرة أنس الشريف رصد جانبا من آثار القصف ومحاولات انتشال الضحايا من تحت الأنقاض.\n\n@AlJazeera Arabic | ي"
+          }
+        ]
+      },
+      "al_mayadeen_ar": {
+        "total": 401,
+        "hits": 23,
+        "rate_pct": 5.7,
+        "samples": [
+          {
+            "date": "2024-09-17",
+            "source": "al_mayadeen_ar",
+            "text": "توجهت وزارة الصحة العامة بالطلب من جميع المواطنين الذين يمتلكون أجهزة \"pagers\" الابتعاد عنها ريثما تتبين حقيقة ما هو حاصل.\n#لبنان\n#الميادين_لبنان"
+          },
+          {
+            "date": "2024-09-17",
+            "source": "al_mayadeen_ar",
+            "text": "#بالفيديو... هكذا بدا أحد المنازل في #لبنان بعد انفجار جهاز اتصال لاسلكي \"بيجر\" في داخله.\n#لبنان\n#الميادين_لبنان\n#الضاحية_الجنوبية"
+          },
+          {
+            "date": "2024-09-17",
+            "source": "al_mayadeen_ar",
+            "text": "#عاجل | وكالة مهر الإيرانية: إصابة السفير الإيراني في لبنان مجتبى أماني في انفجار جهاز pager.\n#الميادين\n#الميادين_لبنان"
+          }
+        ]
+      },
+      "almanar_en": {
+        "total": 230,
+        "hits": 23,
+        "rate_pct": 10.0,
+        "samples": [
+          {
+            "date": "2024-09-16",
+            "source": "almanar_en",
+            "text": "Israeli Army Radio: Fire breaks out following an explosion of a drone in the Upper Galilee"
+          },
+          {
+            "date": "2024-09-16",
+            "source": "almanar_en",
+            "text": "Israeli media: A fire breaks out after a drone explosion in Upper Galilee"
+          },
+          {
+            "date": "2024-09-17",
+            "source": "almanar_en",
+            "text": "Wireless communication devices (Pagers) explode, injuring their users in a number of Lebanese areas"
+          }
+        ]
+      },
+      "ynet_he": {
+        "total": 129,
+        "hits": 19,
+        "rate_pct": 14.7,
+        "samples": [
+          {
+            "date": "2024-09-17",
+            "source": "ynet_he",
+            "text": "דיווחים: \"אירוע ביטחוני\" בדאחייה של ביירות, יש נפגעים"
+          },
+          {
+            "date": "2024-09-17",
+            "source": "ynet_he",
+            "text": "דיווחים: מאות פעילי חיזבאללה פצועים בפעולה המסתורית בביירות - \"מכשירי קשר התפוצצו גם בדרום המדינה, ישראל השתמשה בטכנולוגיה מיוחדת\""
+          },
+          {
+            "date": "2024-09-17",
+            "source": "ynet_he",
+            "text": "בחיזבאללה מודים, אחרי פיצוץ מכשירי הקשר: \"זו פרצת האבטחה הגדולה ביותר עד כה\""
+          }
+        ]
+      },
+      "almanar_ar": {
+        "total": 973,
+        "hits": 18,
+        "rate_pct": 1.8,
+        "samples": [
+          {
+            "date": "2024-09-14",
+            "source": "almanar_ar",
+            "text": "🔴 عاجل | إصابات بقصف العدو الإسرائيلي لمنزل بمحيط مستشفى اليمن السعيد في مخيم جباليا شمال قطاع غزة"
+          },
+          {
+            "date": "2024-09-15",
+            "source": "almanar_ar",
+            "text": "🔵 تحديث للوضع الميداني الحالي لقطاع غزة حتى مساء اليوم:\nمحافظة الشمال:\n- شهيدان نتيجة قصف \"إسرائيلي\" على مبنى التربية والتعليم بالشيخ زايد شمال قطاع غزة.\n- اصابات نتيجة قصف \"إسرائيلي\" على منزل يعود لعائلة \"سويدان\" في محيط مستشفى اليمن السعيد في مخيم جباليا شمال قطاع غزة.\n- قصف \"إسرائيلي\" على مركز إي"
+          },
+          {
+            "date": "2024-09-16",
+            "source": "almanar_ar",
+            "text": "🔴 عاجل | الهلال الأحمر الفلسطيني: 3 إصابات لمواطنين فلسطينيين جراء اعتداء بالضرب من المستوطنين في منطقة المعرجات قرب اريحا وتم نقلهم للمستشفى"
+          }
+        ]
+      },
+      "times_of_israel_en": {
+        "total": 39,
+        "hits": 10,
+        "rate_pct": 25.6,
+        "samples": [
+          {
+            "date": "2024-09-17",
+            "source": "times_of_israel_en",
+            "text": "Hundreds of Hezbollah fighters injured as their pagers explode in alleged Israeli attack"
+          },
+          {
+            "date": "2024-09-17",
+            "source": "times_of_israel_en",
+            "text": "Some 1,000 said wounded in coordinated Hezbollah pager detonation; no deaths reported"
+          },
+          {
+            "date": "2024-09-17",
+            "source": "times_of_israel_en",
+            "text": "Hezbollah holds Israel 'fully responsible' for pager explosions, vows retaliation"
+          }
+        ]
+      },
+      "iltv_en": {
+        "total": 5,
+        "hits": 2,
+        "rate_pct": 40.0,
+        "samples": [
+          {
+            "date": "2024-09-17",
+            "source": "iltv_en",
+            "text": "⚠️⚠️⚠️BREAKING NEWS:\nA rare security incident has occurred in Lebanon, where communication devices used by Hezbollah terrorists exploded in various locations. According to Lebanese security sources, the mobile radios may have been hacked, causing them to detonate at the same time.\n\nThere are unconfi"
+          },
+          {
+            "date": "2024-09-18",
+            "source": "iltv_en",
+            "text": "🚨 BREAKING: For the second day in a row, reports of major explosions targeting the communication devices of Hezbollah terrorists across Lebanon. This is a developing story."
+          }
+        ]
+      }
+    },
+    "framing_gap": ""
+  },
+  {
+    "event_id": "nasrallah_assassination",
+    "event_label": "Nasrallah assassination, Dahieh strikes (Sep 27, 2024)",
+    "date_center": "2024-09-27",
+    "window_days": 3,
+    "source_groups": {
+      "Israeli (HE)": {
+        "total_messages": 971,
+        "keyword_hits": 132,
+        "coverage_rate_pct": 13.6
+      },
+      "Israeli (EN)": {
+        "total_messages": 104,
+        "keyword_hits": 25,
+        "coverage_rate_pct": 24.0
+      },
+      "Lebanese (AR)": {
+        "total_messages": 4805,
+        "keyword_hits": 510,
+        "coverage_rate_pct": 10.6
+      },
+      "Lebanese (EN)": {
+        "total_messages": 517,
+        "keyword_hits": 85,
+        "coverage_rate_pct": 16.4
+      },
+      "Regional (EN)": {
+        "total_messages": 146,
+        "keyword_hits": 28,
+        "coverage_rate_pct": 19.2
+      },
+      "Regional (AR)": {
+        "total_messages": 442,
+        "keyword_hits": 76,
+        "coverage_rate_pct": 17.2
+      }
+    },
+    "individual_sources": {
+      "al_jadeed_ar": {
+        "total": 1773,
+        "hits": 184,
+        "rate_pct": 10.4,
+        "samples": [
+          {
+            "date": "2024-09-24",
+            "source": "al_jadeed_ar",
+            "text": "إذاعة جيش العدو عن مصادر أمنية: كركي كان داخل المبنى الذي إستهدف بالضاحية الجنوبية لبيروت وتعرض لإصابة\nSeptember 24, 2024 at 08:55AM via Twitter"
+          },
+          {
+            "date": "2024-09-24",
+            "source": "al_jadeed_ar",
+            "text": "#علي_مطر لـ #الجديد: حزب الله لا يريد الحرب الشاملة ونحن بمعركة مقيّدة وعلى رغم الإغتيالات فإن الضاحية لا تزال محيّدة الى الآن\nSeptember 24, 2024 at 09:20AM via Twitter"
+          },
+          {
+            "date": "2024-09-24",
+            "source": "al_jadeed_ar",
+            "text": "يتم نشر رسالة يقال أنها موجهة من الأمين العام لحزب الله حسن نصرالله إلى مرجعية دينية.. هذه الرسالة لا صحة لها بتاتاً ولم تصدر بشكل رسمي\nSeptember 24, 2024 at 02:32PM via Twitter"
+          }
+        ]
+      },
+      "lbci_ar": {
+        "total": 1572,
+        "hits": 127,
+        "rate_pct": 8.1,
+        "samples": [
+          {
+            "date": "2024-09-24",
+            "source": "lbci_ar",
+            "text": "معظم المحال في الضاحية الجنوبية مقفلة والحركة شبه معدومة #LBCNews https://t.co/0f89XN8ZRS\nSeptember 24, 2024 at 11:06AM via Twitter"
+          },
+          {
+            "date": "2024-09-24",
+            "source": "lbci_ar",
+            "text": "غارة تستهدف الضاحية الجنوبية لبيروت\nSeptember 24, 2024 at 02:53PM via Twitter"
+          },
+          {
+            "date": "2024-09-24",
+            "source": "lbci_ar",
+            "text": "هيئة البث الإسرائيلية: المستهدف في الضاحية الجنوبية لبيروت قيادي عسكري بارز في حزب الله\nSeptember 24, 2024 at 03:25PM via Twitter"
+          }
+        ]
+      },
+      "al_mayadeen_ar": {
+        "total": 380,
+        "hits": 113,
+        "rate_pct": 29.7,
+        "samples": [
+          {
+            "date": "2024-09-24",
+            "source": "al_mayadeen_ar",
+            "text": "وسائل إعلام إسرائيلية: رئيس بلدية حيفا: الحكومة لا تعترف بنا ونحن وحدنا على الأرض وليس لدينا مال، شكراً لـ #نصرالله الذي لفت النظر الحكومي إلينا.\n#الميادين\n#الميادين_لبنان"
+          },
+          {
+            "date": "2024-09-24",
+            "source": "al_mayadeen_ar",
+            "text": "#عاجل | مراسل #الميادين:\n\"غارة إسرائيلية تستهدف الضاحية الجنوبية لبيروت\".\n\n#الميادين_لبنان\n#لبنان"
+          },
+          {
+            "date": "2024-09-24",
+            "source": "al_mayadeen_ar",
+            "text": "#بالفيديو | المشاهد الأولى للغارة الإسرائيلية التي استهدفت منطقة #الغبيري في #الضاحية_الجنوبية لبيروت.\n#الميادين_لبنان\n#لبنان"
+          }
+        ]
+      },
+      "channel_14_he": {
+        "total": 813,
+        "hits": 107,
+        "rate_pct": 13.2,
+        "samples": [
+          {
+            "date": "2024-09-24",
+            "source": "channel_14_he",
+            "text": "רצף של הצלחות צבאיות: ישראל קרובה להחזיר את נסראללה ל-2006\nלכתבה - https://t.co/wUKeXX6Uwr\n\nצילום: רשתות ערביות https://t.co/SSCmg48FKG\nעכשיו 14 🔗"
+          },
+          {
+            "date": "2024-09-24",
+            "source": "channel_14_he",
+            "text": "בכיר בחיל האוויר לחדשות 14: \"בכל פעם שנסראללה מנסה לירות - הוא מגלה שהמשגרים הושמדו\" | נועם אמיר\n@MaggieTabibi @noamamir74 @BoazGolan https://t.co/miU0u22Ijc\nעכשיו 14 🔗"
+          },
+          {
+            "date": "2024-09-24",
+            "source": "channel_14_he",
+            "text": "\"ההרס יכפר על נסראללה\": התגובות בלבנון למבצע 'חצי הצפון' | אחיקם הימלפרב\n@MaggieTabibi @Ahikam20 https://t.co/1n9AhLnG61\nעכשיו 14 🔗"
+          }
+        ]
+      },
+      "almanar_ar": {
+        "total": 1080,
+        "hits": 86,
+        "rate_pct": 8.0,
+        "samples": [
+          {
+            "date": "2024-09-24",
+            "source": "almanar_ar",
+            "text": "🔴 عاجل | انتهاء عمليات الإغاثة وتأكد ارتقاء 10 شهداء من عائلة واحدة في مجزرة إثر غارة إسرائيلية على منزل في شعت في البقاع"
+          },
+          {
+            "date": "2024-09-24",
+            "source": "almanar_ar",
+            "text": "🔴 عاجل | مراسل المنار: الطيران الصهيوني المعادي استهدف بصاروخ  مبنى في منطقة الغبيري بالضاحية الجنوبية لبيروت"
+          },
+          {
+            "date": "2024-09-24",
+            "source": "almanar_ar",
+            "text": "🔴 عاجل | مراسل المنار: الطيران الصهيوني المعادي استهدف مبنى سكنيا  مأهولا في منطقة الغبيري بالضاحية الجنوبية لبيروت"
+          }
+        ]
+      },
+      "al_jazeera_ar": {
+        "total": 442,
+        "hits": 76,
+        "rate_pct": 17.2,
+        "samples": [
+          {
+            "date": "2024-09-24",
+            "source": "al_jazeera_ar",
+            "text": "مراسل الجزيرة يرصد الأوضاع من أمام المبنى المستهدف بالضاحية الجنوبية\nقالت الإذاعة الجيش الإسرائيلي، إن الغارة على الضاحية الجنوبية لبيروت نفذتها طائرات من طراز إف 35.\n\n@AlJazeera Arabic | يشترك"
+          },
+          {
+            "date": "2024-09-24",
+            "source": "al_jazeera_ar",
+            "text": "فشلت إسرائيل في اغتياله مرتين.. من \"علي كركي\"؟\nنفى حزب الله اللبناني، مزاعم إسرائيلية بشأن اغتيال المسؤول العسكري الثالث علي كركي، في الغارة التي استهدفت الضاحية الجنوبية. وهذه هي المرة الثانية التي تفشل إسرائيل في اغتيال كركي بعد محاولة قصف سيارته في فبراير 2024.\n\n@AlJazeera Arabic | يشترك"
+          },
+          {
+            "date": "2024-09-26",
+            "source": "al_jazeera_ar",
+            "text": "مراسل الجزيرة: غارة إسرائيلية على منطقة القائم في الضاحية الجنوبية لبيروت\nأكد مراسل الجزيرة وقوع غارة إسرائيلية على منطقة القائم في الضاحية الجنوبية لبيروت\n\n@AlJazeera Arabic | يشترك"
+          }
+        ]
+      },
+      "almanar_en": {
+        "total": 261,
+        "hits": 47,
+        "rate_pct": 18.0,
+        "samples": [
+          {
+            "date": "2024-09-24",
+            "source": "almanar_en",
+            "text": "Al-Manar correspondent reports Israeli air strike on Ghobeiry in Beirut’s southern suburb (Dahiyeh)"
+          },
+          {
+            "date": "2024-09-24",
+            "source": "almanar_en",
+            "text": "Lebanese Health Ministry: 6 martyrs, 15 wounded in preliminary toll of the Israeli aggression on Beirut’s Dahiyeh"
+          },
+          {
+            "date": "2024-09-24",
+            "source": "almanar_en",
+            "text": "Israeli Channel 12: 105 rockets fired from Lebanon after the strike on Beirut’s Dahiyeh"
+          }
+        ]
+      },
+      "al_mayadeen_en": {
+        "total": 256,
+        "hits": 38,
+        "rate_pct": 14.8,
+        "samples": [
+          {
+            "date": "2024-09-24",
+            "source": "al_mayadeen_en",
+            "text": "\"Israel\" lies yet again to the entire world, trying to pre-justify their massacres and atrocities.\nFraming and disinformation are highly employed by the Israeli occupation in their attempt to appeal to the international community despite the repeated violations of human rights in Lebanon and Gaza.\n\n"
+          },
+          {
+            "date": "2024-09-24",
+            "source": "al_mayadeen_en",
+            "text": "A new horrific Israeli massacre in Gaza.\nA devastating massacre unfolded as the Israeli occupation bombed a home in the Nuseirat New Camp. The attack left the heart of central Gaza reeling from the destruction as footage showed massive plumes of smoke rising from the rubble, with residents scramblin"
+          },
+          {
+            "date": "2024-09-24",
+            "source": "al_mayadeen_en",
+            "text": "\"Israel\" continues its war against Gaza for the 354th day while also expanding its aggression against Lebanon.\nIn 24 hours, the Israeli occupation forces committed three massacres against families in Gaza, killing 12 Palestinians and injuring 43 others.\n\nThis brings the total number of Palestinians "
+          }
+        ]
+      },
+      "middle_east_eye_en": {
+        "total": 146,
+        "hits": 28,
+        "rate_pct": 19.2,
+        "samples": [
+          {
+            "date": "2024-09-27",
+            "source": "middle_east_eye_en",
+            "text": "🎥 An Israeli raid destroyed an entire residential block, flattening 4 buildings hit by several air strikes, in Beirut’s densely populated Haret Hreik suburb in Dahiyeh.\nThe spokesperson for the Israeli army Daniel Hagari said the Israeli army had carried out a “precise strike” on the “central comman"
+          },
+          {
+            "date": "2024-09-27",
+            "source": "middle_east_eye_en",
+            "text": "📰 Israeli fighter jets launched a series of massive air strikes on a crowded area in Lebanon’s Beirut on Friday, causing widespread destruction with fears of a large death toll.\n• At least 10 explosions rocked the capital’s southern suburbs, a densely-populated area colloquially known as Dahiyeh, wi"
+          },
+          {
+            "date": "2024-09-27",
+            "source": "middle_east_eye_en",
+            "text": "#BREAKING: Several reports state that Israel launched a new strike on Beirut's densely populated southern suburbs, colloquially known as Dahiyeh.\nIsrael's military said that in the coming hours, it will launch additional air strikes in southern Beirut.\n\nIsraeli military spokesperson Daniel Hagari sa"
+          }
+        ]
+      },
+      "ynet_he": {
+        "total": 158,
+        "hits": 25,
+        "rate_pct": 15.8,
+        "samples": [
+          {
+            "date": "2024-09-24",
+            "source": "ynet_he",
+            "text": "מי הוא הבכיר שחוסל בדאחייה? איברהים קובייסי, ראש מערך הטילים של חיזבאללה, הוכפף בימים האחרונים לנסראללה והפך לבכיר ביותר | צה\"ל: קובייסי הוא שתכנן את פיגוע החטיפה בשנת 2000 בהר דב"
+          },
+          {
+            "date": "2024-09-25",
+            "source": "ynet_he",
+            "text": "ה\"יהלום\" של נסראללה, שנערך לתמרון קרקעי: \"הרחיב מנהרות בלבנון\""
+          },
+          {
+            "date": "2024-09-27",
+            "source": "ynet_he",
+            "text": "צה\"ל תקף את המפקדה המרכזית של חיזבאללה: היעד - חסן נסראללה | לעדכונים שוטפים"
+          }
+        ]
+      },
+      "times_of_israel_en": {
+        "total": 43,
+        "hits": 15,
+        "rate_pct": 34.9,
+        "samples": [
+          {
+            "date": "2024-09-27",
+            "source": "times_of_israel_en",
+            "text": "Israeli official confirms strike targeted Nasrallah, tells ToI: 'Very hard to imagine him coming out alive'"
+          },
+          {
+            "date": "2024-09-27",
+            "source": "times_of_israel_en",
+            "text": "IDF still checking if Nasrallah killed, plans intensified strikes on Hezbollah assets"
+          },
+          {
+            "date": "2024-09-28",
+            "source": "times_of_israel_en",
+            "text": "IDF still checking if Nasrallah killed, plans intensified strikes on Hezbollah assets"
+          }
+        ]
+      },
+      "iltv_en": {
+        "total": 61,
+        "hits": 10,
+        "rate_pct": 16.4,
+        "samples": [
+          {
+            "date": "2024-09-27",
+            "source": "iltv_en",
+            "text": "The Lebanese report that the attack in Dahieh was more powerful than recent eliminations in Beirut\nTo comment, follow this link"
+          },
+          {
+            "date": "2024-09-27",
+            "source": "iltv_en",
+            "text": "Beirut: More videos from the scene of the attack in Dahieh\nTo comment, follow this link"
+          },
+          {
+            "date": "2024-09-27",
+            "source": "iltv_en",
+            "text": "Looking for survivors in the burning pit in Dahieh\nTo comment, follow this link"
+          }
+        ]
+      }
+    },
+    "framing_gap": ""
+  }
+]
