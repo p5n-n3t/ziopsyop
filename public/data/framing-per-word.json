@@ -102,5 +102,23 @@
     "human_shields": 0.0,
     "weapons_procurement": 0.1,
     "resistance_framing": 0.0
+  },
+  "haaretz_en": {
+    "total_words": 1095000,
+    "terror_framing": 0.52,
+    "civilian_casualties": 0.03,
+    "human_shields": 0.02,
+    "weapons_procurement": 0.0,
+    "self_defense": 0.02,
+    "unifil": 0.02
+  },
+  "haaretz_he": {
+    "total_words": 262000,
+    "terror_framing": 0.71,
+    "civilian_casualties": 0.01,
+    "human_shields": 0.0,
+    "weapons_procurement": 0.01,
+    "self_defense": 0.01,
+    "unifil": 0.0
   }
 }
