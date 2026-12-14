@@ -179,59 +179,28 @@ export function MediaWarContent() {
 
       <LanguageRhetoric />
 
-      {/* Key Claims */}
-      <section className="max-w-4xl mx-auto px-4 md:px-6 mt-14">
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <p className="font-mono text-[10px] tracking-[0.4em] text-muted-2 mb-6">
-            KEY CLAIMS UNDER FORENSIC EXAMINATION
-          </p>
-        </motion.div>
-
-        <div className="grid gap-4 md:grid-cols-3">
-          {CLAIMS.map((item, i) => (
-            <motion.div
-              key={item.claim}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-            >
-              <TracedCard
-                traceColor={
-                  item.verdictColor === "text-threat"
-                    ? "var(--threat)"
-                    : "var(--archive)"
-                }
-                className="p-5 h-full flex flex-col"
-              >
-                <p className="font-mono text-[9px] tracking-[0.3em] text-muted-2">
-                  CLAIM
-                </p>
-                <p className="mt-2 font-mono text-xs font-bold text-foreground leading-snug">
-                  &ldquo;{item.claim}&rdquo;
-                </p>
-                <p
-                  className={`mt-3 font-mono text-[10px] tracking-[0.3em] font-bold ${item.verdictColor}`}
-                >
-                  {item.verdict}
-                </p>
-                <p className="mt-3 text-xs text-muted leading-relaxed flex-1">
-                  {item.detail}
-                </p>
-                <Link
-                  href={item.href}
-                  className="mt-4 font-mono text-[8px] tracking-[0.16em] text-cyan-300 transition-colors hover:text-cyan-100"
-                >
-                  [{item.sourceLabel} →]
-                </Link>
-              </TracedCard>
-            </motion.div>
-          ))}
+      {/* Claims under review */}
+      <section className="max-w-5xl mx-auto px-4 md:px-6 mt-14">
+        <h2 className="mb-6 font-sans text-xl font-bold text-foreground">Claims under review</h2>
+        <div className="grid gap-6 md:grid-cols-3">
+          {CLAIMS.map((item, i) => {
+            const verdictTone = item.verdictColor === "text-threat" ? "var(--threat)" : "var(--archive)";
+            return (
+              <article key={item.claim} className="flex min-w-0 flex-col border-y border-borderc py-5">
+                <div className="flex items-start justify-between gap-4 border-b border-borderc pb-3">
+                  <p className="font-mono text-[10px] text-muted">CLAIM REVIEW / {String(i + 1).padStart(2, "0")}</p>
+                  <span aria-hidden="true" className="flex flex-col gap-1 pt-1">
+                    <span className="h-1.5 w-10 bg-muted-2/50" />
+                    <span className="h-1.5 w-6 bg-muted-2/50" />
+                  </span>
+                </div>
+                <blockquote className="mt-5 font-sans text-base font-semibold leading-snug text-foreground">“{item.claim}”</blockquote>
+                <span className="mt-4 w-fit border px-2 py-1 font-mono text-[10px] font-bold tracking-[0.16em]" style={{ color: verdictTone, borderColor: verdictTone }}>{item.verdict}</span>
+                <p className="mt-4 flex-1 text-sm leading-relaxed text-muted">{item.detail}</p>
+                <Link href={item.href} className="mt-5 border-t border-borderc pt-3 font-mono text-[10px] text-[var(--zio-mint)] hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">[{item.sourceLabel} →]</Link>
+              </article>
+            );
+          })}
         </div>
       </section>
 
