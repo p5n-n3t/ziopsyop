@@ -440,8 +440,11 @@ const PixelBlast: React.FC<PixelBlastProps> = ({
         threeRef.current = null;
       }
       const canvas = document.createElement('canvas');
+      const context = canvas.getContext('webgl2', { antialias, alpha: true, powerPreference: 'high-performance' });
+      if (!context) return;
       const renderer = new THREE.WebGLRenderer({
         canvas,
+        context,
         antialias,
         alpha: true,
         powerPreference: 'high-performance'

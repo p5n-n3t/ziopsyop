@@ -25,7 +25,7 @@ export default function GlobalError({
             ZIOPSYOP // CONNECTION INTERRUPTED
           </p>
           <p style={{ fontSize: 14, marginBottom: 24 }}>
-            A new version was deployed while you were browsing. Reload to continue.
+            The page could not finish loading. Reload to try again.
           </p>
           <button
             onClick={() => window.location.reload()}

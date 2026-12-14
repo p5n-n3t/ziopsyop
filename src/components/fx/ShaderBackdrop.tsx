@@ -33,7 +33,12 @@ export function ShaderBackdrop({
 }: ShaderBackdropProps) {
   // shaders are WebGL — mount only on client after hydration
   const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    const gl = document.createElement("canvas").getContext("webgl2");
+    if (!gl) return;
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    setMounted(true);
+  }, []);
 
   return (
     <div
