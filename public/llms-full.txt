@@ -44,7 +44,7 @@ This is the extended version of llms.txt for AI agents that need detailed techni
 ## API Endpoints
 
 - GET /api/media-events?start=YYYY-MM-DD&end=YYYY-MM-DD — Supabase media events (3 sources)
-- GET /api/v2/framing-spectrum — Per-word framing rates for all sources
+- GET /api/v2/framing-spectrum — Per-word framing rates for 15 sources
 - GET /api/v2/event-coverage — UNIFIL event coverage comparison
 - GET /api/v2/media-volumes — Monthly message volumes
 - GET /api/reaction-clock — Part I reaction time data

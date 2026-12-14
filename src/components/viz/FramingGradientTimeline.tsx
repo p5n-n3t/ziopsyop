@@ -123,7 +123,7 @@ export function FramingGradientTimeline() {
     <TracedCard traceColor="var(--primary)" className="p-4 md:p-6">
       <p className="font-mono text-sm md:text-base font-bold text-foreground">TERROR FRAMING PER 1,000 MESSAGES</p>
       <div className="my-4 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs">
-        {groups.map((group) => <span key={group.label} style={{ color: group.color }}>{group.label}</span>)}
+        {groups.map((group, index) => <span key={group.label} style={{ color: group.color }}>{group.label}{series && series[index].every(value => value === null) ? " · no monthly data" : ""}</span>)}
       </div>
       <motion.div className="relative" onViewportEnter={() => setVisible(true)} viewport={{ once: true }}>
         <canvas ref={canvasRef} role="img" aria-label="Monthly average terror-framing density by source group, October 2022 to October 2026"

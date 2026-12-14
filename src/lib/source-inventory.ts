@@ -46,8 +46,8 @@ export const UPDATE_PIPELINE = [
 export const RESEARCH_GATES = [
   {
     status: "QUEUED",
-    title: "Three missing comparison streams",
-    detail: "Times of Israel, Al Jazeera English and BBC/BBC Verify remain named benchmarks, not loaded observations. Their ingestion must preserve publisher IDs and day-level missingness.",
+    title: "Daily index expansion",
+    detail: "Times of Israel and Al Jazeera English appear in the monthly archive. Adding their day-level records to the separate event index requires publisher IDs and coverage dates. BBC/BBC Verify supplies independent reporting.",
   },
   {
     status: "DESIGNED",

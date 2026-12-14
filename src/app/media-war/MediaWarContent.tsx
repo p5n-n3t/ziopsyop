@@ -70,7 +70,7 @@ export function MediaWarContent() {
               THESIS
             </p>
             <p className="text-sm md:text-base text-foreground leading-relaxed">
-              Twenty news sources across five languages. Israeli right-wing channels
+              Twenty news sources in Arabic, Hebrew and English. Israeli right-wing channels
               (Channel 14, Ynet, ILTV) on one end. Lebanese resistance outlets
               (Al-Manar, Al Mayadeen) on the other. Israeli centrist press (Haaretz,
               Kan 11) and Arab48 in between. None is a neutral truth machine — but
@@ -116,7 +116,7 @@ export function MediaWarContent() {
         >
           {[
             { value: "1.47M+", label: "MESSAGES ANALYZED", color: "text-primary", traceColor: "lime" },
-            { value: "20", label: "NEWS SOURCES · 5 LANGUAGES", color: "text-purple-400", traceColor: "purple" },
+            { value: "20", label: "NEWS SOURCES · 3 LANGUAGES", color: "text-purple-400", traceColor: "purple" },
             { value: "21.6×", label: "TERROR-FRAMING GAP · CH14 vs AL-MANAR", color: "text-threat", traceColor: "var(--threat)" },
           ].map((stat) => (
             <TracedCard
@@ -152,18 +152,12 @@ export function MediaWarContent() {
 
       <section className="max-w-5xl mx-auto px-4 md:px-6 mt-10">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-          <p className="font-mono text-[10px] tracking-[0.4em] text-muted-2 mb-3">
-            {"// EX-MW-04 — SOURCE SPECTRUM · TERROR FRAMING PER 1,000 WORDS"}
-          </p>
           <SourceSpectrumChart />
         </motion.div>
       </section>
 
       <section className="max-w-5xl mx-auto px-4 md:px-6 mt-10">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-          <p className="font-mono text-[10px] tracking-[0.4em] text-muted-2 mb-3">
-            {"// EX-MW-05 — UNIFIL-VERIFIED COVERAGE GAPS"}
-          </p>
           <EventCoverageComparison />
         </motion.div>
       </section>
@@ -218,12 +212,11 @@ export function MediaWarContent() {
             DATA SOURCE
           </p>
           <p className="mt-2 text-xs text-muted leading-relaxed max-w-lg mx-auto">
-            20 Telegram news channels: 4 Lebanese Arabic (Al-Manar, Al Mayadeen,
-            Al Jadeed, LBCI), 2 Lebanese English, 5 Israeli (Channel 14, Ynet, Haaretz,
-            Kan 11, ILTV), 2 Israeli English (Times of Israel, Jerusalem Post), 1 Israeli
-            Arabic (Arab48), and 4 regional English (CNN, Al Jazeera, MEE, Al Arabiya).
-            1.47M messages parsed, classified by a 47-topic taxonomy, framing-analyzed
-            per 1,000 words, and checked against UNIFIL-documented events.
+            The archive contains 1.47 million messages from 20 multilingual sources.
+            Source Spectrum compares 15 channels per 1,000 words. The monthly framing
+            series covers 13 channels from October 2022 through October 2026 and uses
+            messages as its denominator. The daily publication timeline draws on a
+            separate three-publisher event index.
           </p>
           <p className="mt-3 font-mono text-[9px] tracking-[0.2em] text-muted-2">
             EVERY CLAIM SHOULD BE TRACEABLE. EVERY GAP STAYS VISIBLE.

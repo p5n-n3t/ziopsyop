@@ -335,7 +335,7 @@ export function EventCoverageComparison() {
         <div className="mb-4 flex items-start justify-between gap-4 flex-wrap">
           <div>
             <p className="font-mono text-[9px] tracking-[0.4em] text-primary mb-1">
-              {"// EX-MW-04 — UNIFIL-VERIFIED COVERAGE GAPS"}
+              {"// EX-MW-05 — UNIFIL-VERIFIED COVERAGE GAPS"}
             </p>
             <p className="font-mono text-sm md:text-base font-bold text-foreground">
               FOUR EVENTS · TWO SIDES · ONE PATTERN

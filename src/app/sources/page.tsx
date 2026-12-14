@@ -18,13 +18,13 @@ interface SourceCategory { category: string; entries: SourceEntry[] }
 
 const sources: SourceCategory[] = [
   {
-    category: "Live Media Corpus — Original Publishers",
+    category: "Media corpus and reference publishers",
     entries: [
       { title: "27,104 stored events · 08 Aug 2023–12 Jul 2026 · currently loaded", org: "Al-Manar", date: "2023–2026", url: "https://english.almanar.com.lb/", exhibits: ["LIVE"] },
       { title: "13,287 stored events · 07 Dec 2023–13 Jul 2026 · currently loaded", org: "Al Mayadeen English", date: "2023–2026", url: "https://english.almayadeen.net/", exhibits: ["LIVE"] },
       { title: "6,164 stored events · 04 Aug 2023–13 Jul 2026 · currently loaded", org: "Channel 14", date: "2023–2026", url: "https://www.c14.co.il/", exhibits: ["LIVE"] },
-      { title: "Benchmark stream named in the research design; ingestion pending", org: "Times of Israel", date: "planned", url: "https://www.timesofisrael.com/", exhibits: ["QUEUED"] },
-      { title: "Neutral/control benchmark named in the research design; ingestion pending", org: "Al Jazeera English", date: "planned", url: "https://www.aljazeera.com/", exhibits: ["QUEUED"] },
+      { title: "English-language channel included in monthly framing comparisons", org: "Times of Israel", date: "monthly series", url: "https://www.timesofisrael.com/", exhibits: ["PART III"] },
+      { title: "English-language channel included in monthly framing comparisons", org: "Al Jazeera English", date: "monthly series", url: "https://www.aljazeera.com/", exhibits: ["PART III"] },
       { title: "Independent verification benchmark; ingestion pending", org: "BBC / BBC Verify", date: "planned", url: "https://www.bbc.com/news/bbcverify", exhibits: ["QUEUED"] },
     ],
   },
@@ -166,8 +166,8 @@ export default function SourcesPage() {
 
         <div className="mb-10 grid gap-px border border-white/[0.08] bg-white/[0.08] sm:grid-cols-3">
           {[
-            ["46,555", "MEDIA EVENTS", "Current public.media_events rows"],
-            ["3 / 6", "STREAMS LIVE", "Three loaded; three named benchmarks queued"],
+            ["1.47 million", "MESSAGES", "Full Part III Telegram archive"],
+            ["20", "MULTILINGUAL SOURCES", "Arabic, Hebrew and English channels"],
             ["19", "PUBLIC TABLES", "Structured exhibits, summaries and provenance"],
           ].map(([value, label, note]) => (
             <div key={label} className="bg-background/90 p-4">
@@ -183,7 +183,7 @@ export default function SourcesPage() {
         <div className="mb-12 border-l-2 border-amber-300/50 bg-amber-300/[0.035] px-4 py-3">
           <p className="font-mono text-[9px] tracking-[0.16em] text-amber-200">PROVENANCE STATUS // CURRENT VS INTENDED</p>
           <p className="mt-2 text-[11px] leading-relaxed text-gray-400">
-            <LinkedReferences text="Al-Manar, Al Mayadeen and Channel 14 are currently ingested. Times of Israel, Al Jazeera English and BBC are the next benchmark streams. Labels marked QUEUED describe the approved research design, not rows already present in the database." />
+            <LinkedReferences text="The daily event index has 46,555 rows from Al-Manar, Al Mayadeen and Channel 14. The monthly framing series includes Times of Israel and Al Jazeera English. BBC reporting provides external verification." />
           </p>
         </div>
 

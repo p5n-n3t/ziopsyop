@@ -22,7 +22,7 @@ Analysis of r/ForbiddenBromance subreddit and Forbidden Bromance Discord: vote a
 Battlefield analytics: 1,049 documented strikes, 52 Merkava tanks destroyed, 15,000:1 cost asymmetry, IHL compliance analysis, double-tap pattern documentation, infrastructure destruction audit.
 
 ### Part III — The Media Battlefield
-Cross-platform media framing analysis across 20 sources in 5 languages. Terror framing spectrum, UNIFIL-verified event coverage gaps, source silence detection, temporal community propagation analysis.
+Cross-platform media framing analysis across 20 sources in Arabic, Hebrew and English. Terror framing spectrum, UNIFIL-verified event coverage gaps, source silence detection, temporal community propagation analysis.
 
 ## Pages
 

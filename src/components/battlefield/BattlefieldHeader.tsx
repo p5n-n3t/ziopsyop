@@ -15,8 +15,8 @@ export function BattlefieldHeader() {
         <span className="text-foreground">moral license</span>: the claim that
         Hezbollah are the terrorists and the IDF the most moral army on earth.
         We put that claim on the evidence table — targeting, cost, hardware,
-        international-law compliance and battlefield outcome, every figure pulled
-        live from the case database.
+        international-law compliance and battlefield outcome. Source labels identify
+        the records and estimates used in each exhibit.
         </>}
       />
       <div className="mt-6 mx-auto max-w-3xl rounded-md border border-accent-yellow/25 bg-accent-yellow/[0.04] px-5 py-4 text-left">
