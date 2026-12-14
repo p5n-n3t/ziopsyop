@@ -29,6 +29,34 @@ export function FramingGradientTimeline() {
   useEffect(() => {
     const controller = new AbortController();
     async function load() {
+      // Try Supabase-backed v3 route first, fall back to static JSON
+      let rows: { source_id: string; month: string; total_messages: number; terror_framing_per_1k: number }[] | null = null;
+      try {
+        const v3 = await fetch("/api/v3/framing-monthly", { signal: controller.signal });
+        if (v3.ok) {
+          const data = await v3.json();
+          if (Array.isArray(data) && data.length > 0) rows = data;
+        }
+      } catch { /* fall through */ }
+
+      if (rows) {
+        // Build month×source map from flat rows
+        const byMonthSrc: Record<string, Record<string, number>> = {};
+        for (const r of rows) {
+          if (!byMonthSrc[r.month]) byMonthSrc[r.month] = {};
+          byMonthSrc[r.month][r.source_id] = r.terror_framing_per_1k;
+        }
+        setSeries(groups.map(({ sources }) => months.map((month) => {
+          const rates = sources.flatMap((key) => {
+            const v = byMonthSrc[month]?.[key];
+            return v != null ? [v] : [];
+          });
+          return rates.length ? rates.reduce((s, v) => s + v, 0) / rates.length : null;
+        })));
+        return;
+      }
+
+      // Static JSON fallback
       const response = await fetch("/data/framing-timeseries.json", { signal: controller.signal });
       if (!response.ok) throw new Error("Framing data unavailable");
       const { telegram }: { telegram: Record<string, Month> } = await response.json();
