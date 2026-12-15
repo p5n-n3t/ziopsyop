@@ -91,7 +91,8 @@ export function AsciiWordmark({
       // Keep the full word in its caller's box. Glyph size and grid pitch are
       // independent: narrow screens compress glyph width, never drop the word.
       cell = Math.min(Math.max(maxCell, 22), (w * 0.94) / layout.cols)
-      row = Math.min(cell * 1.5, h / (layout.rows + 1))
+      const fittedRow = Math.min(cell * 1.5, h / (layout.rows + 1))
+      row = window.innerWidth < 640 ? Math.max(18, fittedRow) : fittedRow
       fontPx = Math.max(window.innerWidth < 640 ? 18 : 22, cell * 1.08)
       originX = (w - layout.cols * cell) / 2
       originY = (h - layout.rows * row) / 2

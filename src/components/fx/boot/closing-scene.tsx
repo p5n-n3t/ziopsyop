@@ -321,7 +321,7 @@ export function ClosingScene({ getT }: { getT: () => number }) {
             }}
           >
             {/* COUNTER — live multicoloured ASCII */}
-            <div className="h-[7vh] w-full overflow-hidden max-w-md sm:h-[9vh]">
+            <div className="h-[10.5vh] min-h-[126px] w-full overflow-hidden max-w-md sm:h-[9vh] sm:min-h-0">
               <AsciiWordmark
                 words={['COUNTER']}
                 getT={getT}
@@ -331,7 +331,7 @@ export function ClosingScene({ getT }: { getT: () => number }) {
             </div>
 
             {/* SIGNAL — the emphasis lockup, larger and hotter */}
-            <div className="h-[13vh] w-full max-w-[100vw] overflow-hidden sm:h-[17vh]">
+            <div className="h-[19.5vh] min-h-[126px] w-full max-w-[100vw] overflow-hidden sm:h-[17vh] sm:min-h-0">
               <AsciiWordmark
                 words={['SIGNAL']}
                 emphasisWord={0}

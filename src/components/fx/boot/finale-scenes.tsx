@@ -156,13 +156,11 @@ export function SignalScene() {
         {'// SIGNAL FROM NOISE'}
       </p>
 
-      <div className="w-full max-w-full overflow-hidden flex justify-center">
+      <div className="flex w-full max-w-full justify-center overflow-hidden">
         <pre
           aria-hidden="true"
-          className={`font-mono font-bold leading-[1.05] ${splitting ? 'zio-rgbsplit' : ''}`}
+          className={`hidden font-mono font-bold leading-[1.05] sm:block ${splitting ? 'zio-rgbsplit' : ''}`}
           style={{
-            // Leave extra metric headroom for Chromium's mono-font fallback so
-            // the final Y0P cells cannot be clipped at the right edge.
             fontSize: 'clamp(4px, calc((100vw - 2rem) / 32), 12px)',
             color: settled ? 'var(--zio-text)' : 'var(--zio-mint)',
             textShadow: settled ? '0 0 24px rgba(62,230,193,0.35)' : undefined,
@@ -172,6 +170,34 @@ export function SignalScene() {
         >
           {(grid ?? WORDMARK_ROWS).join('\n')}
         </pre>
+        <svg
+          aria-hidden="true"
+          className={`block h-[126px] w-full sm:hidden ${splitting ? 'zio-rgbsplit' : ''}`}
+          viewBox="0 0 343 126"
+          preserveAspectRatio="none"
+          style={{
+            color: settled ? 'var(--zio-text)' : 'var(--zio-mint)',
+            filter: settled ? 'drop-shadow(0 0 8px var(--zio-mint))' : undefined,
+            transition: 'color 0.4s ease',
+          }}
+        >
+          {(grid ?? WORDMARK_ROWS).map((line, row) => (
+            <text
+              key={row}
+              x="0"
+              y={(row + 1) * 18 - 3}
+              textLength="343"
+              lengthAdjust="spacingAndGlyphs"
+              fill="currentColor"
+              fontFamily="var(--font-jet), 'JetBrains Mono', monospace"
+              fontSize="18"
+              fontWeight="700"
+              xmlSpace="preserve"
+            >
+              {line}
+            </text>
+          ))}
+        </svg>
       </div>
 
       <div className="flex flex-col items-center gap-1 text-center">
