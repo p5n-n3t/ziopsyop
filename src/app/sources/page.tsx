@@ -2,7 +2,7 @@
 
 import { PageShell } from "@/components/PageShell";
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { AsciiEyeField } from "@/components/fx/AsciiEyeField";
 import { PageIntro } from "@/components/PageIntro";
 import { BrandedText } from "@/components/BrandedText";
@@ -13,16 +13,16 @@ import {
   UPDATE_PIPELINE,
 } from "@/lib/source-inventory";
 
-interface SourceEntry { title: string; org: string; date: string; url?: string; exhibits: string[] }
+interface SourceEntry { title: string; org: string; date: string; url: string; exhibits: string[] }
 interface SourceCategory { category: string; entries: SourceEntry[] }
 
 const sources: SourceCategory[] = [
   {
     category: "Media corpus and reference publishers",
     entries: [
-      { title: "27,104 stored events · 08 Aug 2023–12 Jul 2026 · currently loaded", org: "Al-Manar", date: "2023–2026", url: "https://english.almanar.com.lb/", exhibits: ["LIVE"] },
-      { title: "13,287 stored events · 07 Dec 2023–13 Jul 2026 · currently loaded", org: "Al Mayadeen English", date: "2023–2026", url: "https://english.almayadeen.net/", exhibits: ["LIVE"] },
-      { title: "6,164 stored events · 04 Aug 2023–13 Jul 2026 · currently loaded", org: "Channel 14", date: "2023–2026", url: "https://www.c14.co.il/", exhibits: ["LIVE"] },
+      { title: "27,104 stored events · snapshot through 12 Jul 2026", org: "Al-Manar", date: "2023–2026", url: "https://english.almanar.com.lb/", exhibits: ["LIVE"] },
+      { title: "13,287 stored events · snapshot through 13 Jul 2026", org: "Al Mayadeen English", date: "2023–2026", url: "https://english.almayadeen.net/", exhibits: ["LIVE"] },
+      { title: "6,164 stored events · snapshot through 13 Jul 2026", org: "Channel 14", date: "2023–2026", url: "https://www.c14.co.il/", exhibits: ["LIVE"] },
       { title: "English-language channel included in monthly framing comparisons", org: "Times of Israel", date: "monthly series", url: "https://www.timesofisrael.com/", exhibits: ["PART III"] },
       { title: "English-language channel included in monthly framing comparisons", org: "Al Jazeera English", date: "monthly series", url: "https://www.aljazeera.com/", exhibits: ["PART III"] },
       { title: "Independent verification benchmark; ingestion pending", org: "BBC / BBC Verify", date: "planned", url: "https://www.bbc.com/news/bbcverify", exhibits: ["QUEUED"] },
@@ -31,19 +31,19 @@ const sources: SourceCategory[] = [
   {
     category: "International Organizations",
     entries: [
-      { title: 'MDE 18/9552/2025 — "Nowhere to Return: Israel\'s extensive destruction of Southern Lebanon"', org: "Amnesty International", date: "Aug 2025", url: "https://www.amnesty.org/en/documents/mde18/9552/2025/en/", exhibits: ["EX-32"] },
-      { title: "Lebanon conflict reports 2024-2025", org: "Human Rights Watch", date: "2024-2025", url: "https://www.hrw.org/middle-east/north-africa/lebanon", exhibits: [] },
-      { title: "Press releases and incident reports 2024-2025", org: "UNIFIL", date: "2024-2025", url: "https://unifil.unmissions.org/unifil-operational-news", exhibits: [] },
-      { title: "Healthcare worker casualties — Lebanon", org: "WHO", date: "2024-2025", url: "https://www.who.int", exhibits: [] },
+      { title: 'MDE 18/9552/2025 — "Nowhere to return: Israel’s extensive destruction of Southern Lebanon"', org: "Amnesty International", date: "Aug 2025", url: "https://www.amnesty.org/en/latest/research/2025/08/israel-lebanon-extensive-destruction/", exhibits: ["EX-32"] },
+      { title: "Lebanon country page and conflict reporting", org: "Human Rights Watch", date: "2024-2025", url: "https://www.hrw.org/middle-east/n-africa/lebanon", exhibits: [] },
+      { title: "Press releases and statements archive", org: "UNIFIL", date: "2024-2025", url: "https://unifil.unmissions.org/en/press-releases", exhibits: [] },
+      { title: "Lebanon health reporting and situation updates", org: "WHO", date: "2024-2025", url: "https://www.emro.who.int/countries/lbn/index.html", exhibits: [] },
     ],
   },
   {
     category: "Independent Verification",
     entries: [
       { title: "35 geolocated FPV drone strikes — Hezbollah drone tactics", org: "BBC Verify", date: "May 2026", url: "https://www.bbc.com/news/articles/c1j2zwe9g5no", exhibits: ["EX-27b"] },
-      { title: "Military Censor FOIA data (15 years)", org: "+972 Magazine", date: "2024", url: "https://www.972mag.com", exhibits: ["EX-30b"] },
-      { title: "Hospital records discrepancy reporting", org: "Haaretz", date: "2025", url: "https://www.haaretz.com", exhibits: ["EX-27b"] },
-      { title: 'Army chief 5,942 bereaved families admission', org: "The New Arab", date: "2025", url: "https://www.newarab.com", exhibits: ["EX-27c"] },
+      { title: "Military censorship of news articles in 2024", org: "+972 Magazine", date: "2 May 2025", url: "https://www.972mag.com/israeli-military-censor-media-2024/", exhibits: ["EX-30b"] },
+      { title: "Haaretz publication directory. Article-level citation not supplied.", org: "Haaretz", date: "2025", url: "https://www.haaretz.com", exhibits: ["EX-27b"] },
+      { title: "Reporting on the army chief’s remarks about registered bereaved families", org: "The New Arab", date: "5 Feb 2025", url: "https://www.newarab.com/news/israeli-new-army-chief-admits-gaza-losses-higher-reported", exhibits: ["EX-27c"] },
     ],
   },
   {
@@ -59,15 +59,15 @@ const sources: SourceCategory[] = [
     category: "Data Archives",
     entries: [
       { title: "r/ForbiddenBromance activity (Sep 2019 – Jun 2026)", org: "Reddit Arctic Shift API", date: "2019-2026", url: "https://arctic-shift.photon-reddit.com", exhibits: ["Part I"] },
-      { title: "Structured storage and query layer—not an original evidence publisher", org: "ZIOPSYOP Supabase", date: "live", exhibits: ["DATA LAYER"] },
-      { title: '"Misinformation in the Israel-Hamas war"', org: "Wikipedia", date: "2024", url: "https://en.wikipedia.org", exhibits: ["EX-29b"] },
+      { title: "Structured storage and query layer—not an original evidence publisher", org: "ZIOPSYOP Supabase", date: "live", url: "#database-snapshot", exhibits: ["DATA LAYER"] },
+      { title: '"Misinformation in the Israel–Hamas war"', org: "Wikipedia", date: "2024", url: "https://en.wikipedia.org/wiki/Misinformation_in_the_Israel%E2%80%93Hamas_war", exhibits: ["EX-29b"] },
     ],
   },
   {
     category: "Media",
     entries: [
       { title: "Commander quotes and battlefield reporting", org: "Yedioth Ahronoth / Ynet", date: "2024-2026", url: "https://www.ynetnews.com/", exhibits: [] },
-      { title: "Domestic reporting and casualty-accountability coverage", org: "Haaretz", date: "2024-2026", url: "https://www.haaretz.com/", exhibits: ["EX-27b"] },
+      { title: "Haaretz publication directory. No specific article is cited.", org: "Haaretz", date: "2024-2026", url: "https://www.haaretz.com/", exhibits: ["EX-27b"] },
       { title: "Israeli broadcast reporting", org: "Channel 12 / N12", date: "2024-2026", url: "https://www.n12.co.il/", exhibits: [] },
       { title: "International wire reporting and satellite analysis", org: "Reuters", date: "2024-2026", url: "https://www.reuters.com/world/middle-east/", exhibits: [] },
       { title: "Timeline and breaking-news corroboration", org: "Associated Press", date: "2023-2026", url: "https://apnews.com/hub/israel-hamas-war", exhibits: [] },
@@ -78,7 +78,7 @@ const sources: SourceCategory[] = [
     entries: [
       { title: "Health-facility, health-worker and emergency reporting", org: "World Health Organization — Lebanon", date: "2024-2026", url: "https://www.emro.who.int/countries/lbn/index.html", exhibits: ["EX-20", "EX-22"] },
       { title: "Children, displacement and humanitarian situation reports", org: "UNICEF Lebanon", date: "2024-2026", url: "https://www.unicef.org/lebanon/", exhibits: [] },
-      { title: "Peacekeeper incidents, Blue Line reporting and official statements", org: "UNIFIL", date: "2024-2026", url: "https://unifil.unmissions.org/unifil-operational-news", exhibits: [] },
+      { title: "Peacekeeper incidents, Blue Line reporting and official statements", org: "UNIFIL", date: "2024-2026", url: "https://unifil.unmissions.org/en/press-releases", exhibits: [] },
       { title: "Journalist casualty documentation", org: "Committee to Protect Journalists", date: "2024-2026", url: "https://cpj.org/mideast/lebanon/", exhibits: [] },
     ],
   },
@@ -96,17 +96,18 @@ const sources: SourceCategory[] = [
   {
     category: "Legal Frameworks",
     entries: [
-      { title: "Geneva Conventions (I-IV) and Additional Protocols", org: "ICRC", date: "1949/1977", url: "https://ihl-databases.icrc.org", exhibits: [] },
-      { title: "Rome Statute of the ICC", org: "International Criminal Court", date: "1998", url: "https://www.icc-cpi.int", exhibits: [] },
+      { title: "Treaty index for the Geneva Conventions and Additional Protocols", org: "ICRC", date: "1949/1977", url: "https://ihl-databases.icrc.org/en/ihl-treaties/treaties-and-states-parties", exhibits: [] },
+      { title: "Rome Statute of the ICC", org: "International Criminal Court", date: "1998", url: "https://www.icc-cpi.int/sites/default/files/2024-05/Rome-Statute-eng.pdf", exhibits: [] },
       { title: "Customary International Humanitarian Law (ICRC study)", org: "ICRC", date: "2005", url: "https://ihl-databases.icrc.org/customary-ihl", exhibits: [] },
     ],
   },
 ];
 
-function SourceLink({ url, text }: { url: string; text: string }) {
+function SourceLink({ url, children, block = false }: { url: string; children: ReactNode; block?: boolean }) {
+  const internal = url.startsWith("#");
   return (
-    <a href={url} target="_blank" rel="noopener noreferrer" className="text-primary hover:text-foreground transition-colors underline underline-offset-4">
-      {text}
+    <a href={url} target={internal ? undefined : "_blank"} rel={internal ? undefined : "noopener noreferrer"} className={`${block ? "block" : "underline underline-offset-4"} text-primary hover:text-foreground transition-colors`}>
+      {children}
     </a>
   );
 }
@@ -126,7 +127,7 @@ const referencePattern = new RegExp(`(${Object.keys(referenceUrls).join("|")})`,
 
 function LinkedReferences({ text }: { text: string }) {
   return text.split(referencePattern).map((part, i) =>
-    referenceUrls[part] ? <SourceLink key={i} url={referenceUrls[part]} text={part} /> : part
+    referenceUrls[part] ? <SourceLink key={i} url={referenceUrls[part]}>{part}</SourceLink> : part
   );
 }
 
@@ -166,9 +167,9 @@ export default function SourcesPage() {
 
         <div className="mb-10 grid gap-px border border-white/[0.08] bg-white/[0.08] sm:grid-cols-3">
           {[
-            ["1.47 million", "MESSAGES", "Full Part III Telegram archive"],
+            ["1,507,524", "NORMALIZED MESSAGES", "20-source Part III Telegram corpus"],
             ["20", "MULTILINGUAL SOURCES", "Arabic, Hebrew and English channels"],
-            ["19", "PUBLIC TABLES", "Structured exhibits, summaries and provenance"],
+            ["23", "PUBLIC TABLES", "Verified 15 Dec 2026, including four Part III aggregate tables"],
           ].map(([value, label, note]) => (
             <div key={label} className="bg-background/90 p-4">
               <p className="font-mono text-2xl text-cyan-200">{value}</p>
@@ -287,13 +288,13 @@ export default function SourcesPage() {
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                       <div className="flex-1 min-w-0">
-                        <p className="text-gray-300 text-sm leading-relaxed">{entry.url ? <SourceLink url={entry.url} text={entry.title} /> : entry.title}</p>
-                        <div className="flex items-center gap-3 mt-1.5">
-                          <span className="text-[10px] tracking-[0.3em] uppercase text-gray-500 font-mono">
-                            {entry.url ? <SourceLink url={entry.url} text={entry.org} /> : entry.org}
-                          </span>
-                          <span className="text-[10px] text-gray-600 font-mono">{entry.date}</span>
-                        </div>
+                        <SourceLink url={entry.url} block>
+                          <p className="text-gray-300 text-sm leading-relaxed underline underline-offset-4">{entry.title}</p>
+                          <div className="flex items-center gap-3 mt-1.5">
+                            <span className="text-[10px] tracking-[0.3em] uppercase text-gray-500 font-mono underline underline-offset-4">{entry.org}</span>
+                            <span className="text-[10px] text-gray-600 font-mono">{entry.date}</span>
+                          </div>
+                        </SourceLink>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
                         {entry.exhibits.map((ex) => (
