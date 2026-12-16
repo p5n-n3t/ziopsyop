@@ -8,10 +8,9 @@ ZIOPSYOP is a data-driven investigative platform that analyzes 1.47 million mess
 
 ## Key Findings
 
-- Terror framing density: Israeli right-wing channels use terror-related keywords at 21.6x the rate of Lebanese Arabic outlets (per 1,000 words)
-- Civilian casualties coverage gap: 10x difference between Lebanese Arabic and Israeli Hebrew sources
-- Israeli centrist outlets (Haaretz) use terror framing at 1/3 the rate of right-wing outlets — proving the gap is editorial, not cultural
-- UNIFIL-documented events where 24 Lebanese civilians were killed received 0.1% coverage from Israeli Hebrew sources vs 6.4% from Lebanese Arabic sources
+- On 26 January 2025 LBCI and Channel 14 both reported 15 deaths in southern Lebanon. Ynet led with a rationale for delaying withdrawal and reported the toll in the linked article.
+- The earlier 64-fold coverage claim was withdrawn. Keyword hits include unrelated stories and miss relevant reporting. The selected posts illustrate framing and cannot establish prevalence or intent.
+- [Read the translated posts and correction](https://www.ziopsyop.me/media-war#event-coverage)
 
 ## Three Investigation Parts
 
@@ -22,7 +21,7 @@ Analysis of r/ForbiddenBromance subreddit and Forbidden Bromance Discord: vote a
 Battlefield analytics: 1,049 documented strikes, 52 Merkava tanks destroyed, 15,000:1 cost asymmetry, IHL compliance analysis, double-tap pattern documentation, infrastructure destruction audit.
 
 ### Part III — The Media Battlefield
-Cross-platform media framing analysis across 20 sources in Arabic, Hebrew and English. Terror framing spectrum, UNIFIL-verified event coverage gaps, source silence detection, temporal community propagation analysis.
+Cross-platform media framing analysis across 20 sources in Arabic, Hebrew and English. Terror framing spectrum, translated event comparisons, source silence detection, temporal community propagation analysis.
 
 ## Pages
 

@@ -18,7 +18,7 @@ This is the extended version of llms.txt for AI agents that need detailed techni
 2. 47-topic hierarchical taxonomy with Arabic/Hebrew/English keywords
 3. Keyword-based classification: include/review/exclude per record
 4. Framing analysis: 10 keyword groups measured per 1,000 words
-5. Event verification: UNIFIL-documented events checked against coverage rates
+5. Event comparisons: translated source excerpts and raw keyword counts. Keyword matches cannot measure coverage or omission.
 6. Temporal linking: 1,066 measured news-to-Discord propagation links
 
 ### Source Inventory (20 channels)
@@ -45,7 +45,7 @@ This is the extended version of llms.txt for AI agents that need detailed techni
 
 - GET /api/media-events?start=YYYY-MM-DD&end=YYYY-MM-DD — Supabase media events (3 sources)
 - GET /api/v2/framing-spectrum — Per-word framing rates for 15 sources
-- GET /api/v2/event-coverage — UNIFIL event coverage comparison
+- GET /api/v2/event-coverage — raw keyword matches by date window
 - GET /api/v2/media-volumes — Monthly message volumes
 - GET /api/reaction-clock — Part I reaction time data
 - GET /api/silence-map — Silence map day-level data
