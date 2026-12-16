@@ -39,6 +39,7 @@ export function BootGate({ children }: { children: React.ReactNode }) {
       </div>
       {!booted ? (
         <ZioBootSequence
+          skipDelaySeconds={0}
           onHandoffStart={handleHandoffStart}
           onComplete={handleComplete}
         />

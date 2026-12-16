@@ -69,6 +69,7 @@ export function SourceSpectrumChart() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [data, setData] = useState<FramingData | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [dims, setDims] = useState({ w: 700, h: 480 });
   const hasData = data !== null;
   const reduceMotion = useReducedMotion();
@@ -82,9 +83,12 @@ export function SourceSpectrumChart() {
   // Fetch data
   useEffect(() => {
     fetch("/api/v3/framing-spectrum")
-      .then((r) => r.json())
+      .then((response) => {
+        if (!response.ok) throw new Error("Spectrum request failed");
+        return response.json();
+      })
       .then((d: FramingData) => setData(d))
-      .catch(() => {});
+      .catch(() => setLoadFailed(true));
   }, []);
 
   // Resize observer
@@ -278,23 +282,20 @@ export function SourceSpectrumChart() {
       <TracedCard traceColor="var(--archive)" className="p-4 md:p-6">
         <div className="mb-4 flex items-start justify-between gap-4 flex-wrap">
           <div>
-            <p className="font-mono text-[9px] tracking-[0.4em] text-archive mb-1">
-              {"// EX-MW-04 — SOURCE FRAMING SPECTRUM"}
-            </p>
-            <p className="font-mono text-sm md:text-base font-bold text-foreground">
-              TERROR FRAMING IN LEBANON COVERAGE · PER 1,000 WORDS
+            <h2 className="mb-1 text-lg font-semibold text-foreground">
+              Source Spectrum
+            </h2>
+            <p className="text-sm text-muted">
+              Terror-framing matches per 1,000 words in Lebanon coverage
             </p>
           </div>
-          <div className="font-mono text-right text-[8px] tracking-[0.15em] text-muted-2">
-            <span className="text-archive font-bold">{data ? Object.keys(data).length : "—"}</span> SOURCES
-            <br />WORD-NORMALIZED
-          </div>
+          {data && <p className="text-sm text-muted">{Object.keys(data).length} sources</p>}
         </div>
 
         {!data ? (
           <div className="flex items-center justify-center" style={{ height: dims.h }}>
-            <p className="font-mono text-[10px] tracking-[0.3em] text-muted-2 motion-safe:animate-pulse">
-              LOADING SPECTRUM...
+            <p role="status" className="text-sm text-muted">
+              {loadFailed ? "Source Spectrum could not load. Refresh to try again." : "Loading Source Spectrum…"}
             </p>
           </div>
         ) : (
@@ -313,6 +314,7 @@ export function SourceSpectrumChart() {
               ))}
             </ul>
             <canvas
+              aria-hidden="true"
               ref={canvasRef}
               style={{ width: "100%", height: dims.h }}
               onMouseMove={(e) => setHovered(getHoveredSource(e))}
@@ -330,19 +332,42 @@ export function SourceSpectrumChart() {
                 <p className="font-mono text-xs md:text-sm font-bold tabular-nums" style={{ color: sourceColor(id) }}>
                   {data[id].terror_framing.toFixed(2)}
                 </p>
-                <p className="font-mono text-[8px] tracking-[0.15em] text-muted-2 mt-0.5">{SOURCE_LABELS[id].toUpperCase()}</p>
+                <p className="mt-0.5 text-xs text-muted">{SOURCE_LABELS[id]}</p>
               </div>
             ))}
           </div>
         )}
 
         {includedMessages ? (
-          <p className="mt-4 font-mono text-[10px] leading-relaxed text-muted">
+          <p className="mt-4 text-sm leading-relaxed text-muted">
             {includedMessages.toLocaleString("en-US")} messages classified as relevant to Lebanon.
             Rates divide dictionary matches by the word count of those messages for each channel,
             then multiply by 1,000.
           </p>
         ) : null}
+        {data && (
+          <details className="mt-4 border-t border-borderc">
+            <summary className="cursor-pointer py-3 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              Read the chart as a table
+            </summary>
+            <table className="w-full text-left text-sm text-muted">
+              <thead>
+                <tr className="border-b border-borderc">
+                  <th className="py-2" scope="col">Channel</th>
+                  <th className="py-2 text-right" scope="col">Matches per 1,000 words</th>
+                </tr>
+              </thead>
+              <tbody>
+                {SOURCE_ORDER.filter((id) => data[id]).map((id) => (
+                  <tr key={id} className="border-b border-borderc">
+                    <th scope="row" className="py-2 font-normal">{SOURCE_LABELS[id]}</th>
+                    <td className="py-2 text-right font-mono tabular-nums">{data[id].terror_framing.toFixed(2)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </details>
+        )}
       </TracedCard>
     </motion.div>
   );

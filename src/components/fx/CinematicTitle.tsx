@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 interface CinematicTitleProps {
@@ -20,7 +20,7 @@ export function CinematicTitle({
   animateOnMount = false,
 }: CinematicTitleProps) {
   const MotionTag = motion[as];
-  const letters = text.split("");
+  const reduceMotion = useReducedMotion();
 
   const seed = (i: number, m: number) =>
     (((i + 1) * 9301 + 49297) % 233280) / 233280 * m;
@@ -33,35 +33,41 @@ export function CinematicTitle({
     <MotionTag
       className={cn("inline-block", className)}
       aria-label={text}
-      {...animProps}
+      {...(reduceMotion ? { initial: false } : animProps)}
     >
-      {letters.map((ch, i) => (
-        <motion.span
-          key={i}
-          aria-hidden="true"
-          className={cn("inline-block will-change-transform", ch === "O" && "brand-zero")}
-          variants={{
-            hidden: {
-              opacity: 0,
-              y: 14 + seed(i, 18),
-              rotate: seed(i, 7) - 3.5,
-              filter: "blur(4px)",
-            },
-            show: {
-              opacity: 1,
-              y: 0,
-              rotate: 0,
-              filter: "blur(0px)",
-              transition: {
-                delay: delay + i * 0.022 + seed(i, 0.05),
-                duration: 0.42 + seed(i, 0.16),
-                ease: [0.22, 1, 0.36, 1],
-              },
-            },
-          }}
-        >
-          {ch === " " ? " " : ch === "O" ? "0" : ch}
-        </motion.span>
+      {Array.from(text.matchAll(/\S+|\s+/g), ({ 0: word, index = 0 }) => !word.trim() ? " " : (
+        <span key={index} className="inline-block max-w-full" aria-hidden="true">
+          {Array.from(word).map((ch, offset) => {
+            const i = index + offset;
+            return (
+              <motion.span
+                key={offset}
+                className={cn("inline-block", ch === "O" && "brand-zero")}
+                variants={{
+                  hidden: {
+                    opacity: 0,
+                    y: 14 + seed(i, 18),
+                    rotate: seed(i, 7) - 3.5,
+                    filter: "blur(4px)",
+                  },
+                  show: {
+                    opacity: 1,
+                    y: 0,
+                    rotate: 0,
+                    filter: "blur(0px)",
+                    transition: {
+                      delay: delay + i * 0.022 + seed(i, 0.05),
+                      duration: 0.42 + seed(i, 0.16),
+                      ease: [0.22, 1, 0.36, 1],
+                    },
+                  },
+                }}
+              >
+                {ch === "O" ? "0" : ch}
+              </motion.span>
+            );
+          })}
+        </span>
       ))}
     </MotionTag>
   );

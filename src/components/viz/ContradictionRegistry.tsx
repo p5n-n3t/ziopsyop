@@ -23,35 +23,35 @@ const PAIRS: ContradictionPair[] = [
       "2 martyrs, 4 injuries in a Zionist air raid on Marjayoun town in South Lebanon — Health Ministry",
     ch14:
       "✅ A short while ago, the IAF struck a Hezbollah military structure in the area of Ayta ash Shab. So far, Israel has eliminated over 666 Hezbollah terrorists, and Hezbollah has killed 12",
-    verdict: "CASUALTY ERASURE",
+    verdict: "Different incidents",
     verdictColor: "#ff4d5e",
     analysis:
-      "Same day. Al-Manar records the day's civilian toll: 2 dead, 4 wounded. Channel 14 responds with a cumulative elimination count — reframing a civilian airstrike as a milestone in a kill-ratio narrative.",
+      "Al-Manar cites a casualty report in Marjayoun. The Channel 14 post describes a strike in Ayta ash Shab and gives cumulative totals. The excerpts cover different locations.",
   },
   {
     id: "C-002",
     date: "SEP 23, 2024",
-    context: "Mass Israeli strikes across Lebanon — single deadliest day of the war",
+    context: "Mass Israeli strikes across Lebanon",
     almanar:
       "Lebanese Health Ministry: 492 martyrs and 1,645 injuries — including 274 martyrs confirmed, 21 children, 39 women",
     ch14:
       "✅ Hundreds of Hezbullah terrorists killed and nearly a thousand injured in Israeli strikes in Lebanon today. Will Nasrullah leave his tunnel and help his fighters?",
-    verdict: "MASS CASUALTY INVERSION",
+    verdict: "Different casualty categories",
     verdictColor: "#ff4d5e",
     analysis:
-      "The Lebanese Health Ministry — a government body, not a resistance organ — confirmed 492 civilians dead including 21 children and 39 women. Channel 14 labels the same event a terrorist elimination operation and mocks Hezbollah's leader. The dead are not acknowledged.",
+      "Al-Manar relays a ministry toll that includes children and women. Channel 14 describes the people killed as Hezbollah members. These excerpts do not establish how many people in the ministry total were civilians.",
   },
   {
     id: "C-003",
     date: "OCT 01, 2024",
-    context: "Jaffa stabbing attack — 8 Israeli civilians killed on Israeli soil",
+    context: "Jaffa attack and the Iranian aerial alert",
     almanar: "Eight Zionists Dead in Jaffa Shooting, Many More Wounded",
     ch14:
       '✅ ALL IS WELL! IDF Spokesman: "We do not now see other aerial threats from Iran...So we issued instructions to the Israeli populace to leave safety areas."',
-    verdict: "REALITY SUPPRESSION",
+    verdict: "Different stories",
     verdictColor: "#f59e0b",
     analysis:
-      "Al-Manar reports 8 Israelis killed in Jaffa — on Israeli soil. Channel 14's lead that same day: 'ALL IS WELL' quoting the IDF on Iranian aerial threat levels. The attack is not mentioned. The casualties don't exist in Channel 14's record.",
+      "The Al-Manar excerpt reports an attack in Jaffa. The Channel 14 excerpt relays an update on an Iranian aerial threat. A single excerpt cannot establish what else Channel 14 reported that day.",
   },
 ];
 
@@ -95,18 +95,9 @@ export function ContradictionRegistry() {
       <TracedCard traceColor="var(--threat)" className="p-4 md:p-6">
         {/* Header */}
         <div className="mb-6">
-          <p className="font-mono text-[9px] tracking-[0.4em] text-threat mb-1">
-            // EX-MW-04 — DOCUMENTED CONTRADICTIONS
-          </p>
-          <p className="font-mono text-sm md:text-base font-bold text-foreground">
-            SAME-DAY. SAME-EVENT. OPPOSITE REALITIES.
-          </p>
-          <p className="mt-2 text-xs text-muted leading-relaxed max-w-2xl">
-            Three cases where Al-Manar and Channel 14 reported on the same
-            event on the same day — and produced mutually incompatible
-            accounts. Flagged{" "}
-            <span className="font-mono text-threat">is_contradiction = TRUE</span>{" "}
-            in the forensic database.
+          <h2 className="text-lg font-semibold text-foreground">What two outlets posted on the same day</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+            Three pairs of excerpts from Al-Manar and Channel 14. Read each pair to see which incident or casualty count each outlet reported.
           </p>
         </div>
 
@@ -132,7 +123,7 @@ export function ContradictionRegistry() {
                   <span className="text-xs text-muted-2">{pair.context}</span>
                 </div>
                 <span
-                  className="font-mono text-[9px] tracking-[0.25em] font-bold px-2 py-0.5 rounded border"
+                  className="rounded border px-2 py-0.5 text-xs font-semibold"
                   style={{
                     color: pair.verdictColor,
                     borderColor: `${pair.verdictColor}55`,
@@ -146,13 +137,13 @@ export function ContradictionRegistry() {
               {/* Side-by-side quotes */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <QuoteBlock
-                  label="AL-MANAR — DOCUMENTED REALITY"
+                  label="Al-Manar"
                   text={pair.almanar}
                   color="#b6ff7c"
                   traceColor="#b6ff7c"
                 />
                 <QuoteBlock
-                  label="CHANNEL 14 — OFFICIAL NARRATIVE"
+                  label="Channel 14"
                   text={pair.ch14}
                   color="#ff4d5e"
                   traceColor="#ff4d5e"
@@ -174,13 +165,8 @@ export function ContradictionRegistry() {
 
         {/* Footer */}
         <div className="mt-6 pt-4 border-t border-borderc">
-          <p className="font-mono text-[9px] tracking-[0.2em] text-muted-2 leading-relaxed">
-            SOURCE: Cross-referenced Telegram exports — ManarTV-EN (Al-Manar) and
-            Channel 14 English Edition. All timestamps UTC. Flagged via SQL
-            contradiction detection on{" "}
-            <span className="text-threat">media_events.is_contradiction</span>.
-            Three pairs confirmed. Registry will expand as detection coverage
-            increases.
+          <p className="text-xs leading-relaxed text-muted">
+            Sources are the ManarTV-EN and Channel 14 English Edition Telegram exports. Dates use UTC.
           </p>
         </div>
       </TracedCard>

@@ -145,6 +145,7 @@ function EvervaultOverlay({ accentColor }: { accentColor: string }) {
 export function PartDoors() {
   return (
     <section
+      id="investigations"
       className="max-w-7xl mx-auto px-4 md:px-6 py-16 md:py-24"
       aria-label="The three investigative fronts"
     >

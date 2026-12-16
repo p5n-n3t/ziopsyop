@@ -301,13 +301,13 @@ export function ZioBootSequence({
           <button
             type="button"
             onClick={finish}
-            className="absolute z-50 min-h-11 border border-[var(--zio-line)] bg-black/65 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--zio-tertiary)] transition-colors hover:border-[var(--zio-mint)] hover:text-foreground focus-visible:border-[var(--zio-mint)] focus-visible:outline-none"
+            className="absolute z-50 min-h-11 border border-[var(--zio-mint)]/60 bg-background px-4 py-2 font-sans text-sm text-foreground transition-colors hover:border-[var(--zio-mint)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             style={{
               bottom: 'max(1rem, env(safe-area-inset-bottom))',
               right: 'max(1rem, env(safe-area-inset-right))',
             }}
           >
-            SKIP INTRO [ESC]
+            Skip intro
           </button>
         )}
       </div>

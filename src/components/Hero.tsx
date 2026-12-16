@@ -123,28 +123,19 @@ export function Hero() {
           transition={{ ...EXPO_FAST, delay: shouldReduceMotion ? 0 : 0.34 }}
           className="mt-4 max-w-[68ch] text-pretty text-[13px] leading-relaxed text-muted sm:text-sm md:text-base"
         >
-          One Zionist information apparatus, exposed through{" "}
-          <span className="text-foreground">three connected investigations</span>:
-          the manufactured friendship, the manufactured morality, and the
-          manufactured reality. The methodology shows how the records were
-          assembled and connected. Together, they resolve into one conclusion.
+          Explore the records behind three investigations into online influence,
+          the war in Lebanon, and how news outlets covered it.
         </motion.p>
 
         <motion.div
           initial={{ opacity: 0 }}
           animate={booted ? { opacity: 1 } : { opacity: 0 }}
           transition={{ ...EXPO_FAST, delay: shouldReduceMotion ? 0 : 0.52 }}
-          className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 font-mono text-[9px] tracking-[0.16em] text-muted-2 sm:gap-x-4 sm:text-[10px]"
+          className="mt-6"
         >
-          <span className="px-2.5 py-1 border border-borderc rounded bg-black/40">
-            THREE PARTS
-          </span>
-          <span className="text-primary/60">/</span>
-          <span>2019 — 2026</span>
-          <span className="text-primary/60">/</span>
-          <span>METHODOLOGY: <span className="text-primary glow-primary">OPEN</span></span>
-          <span className="text-primary/60">/</span>
-          <span>CASE STATUS: <span className="text-threat glow-threat">ACTIVE</span></span>
+          <a href="#investigations" className="inline-flex min-h-11 items-center rounded border border-primary/50 bg-surface px-5 text-sm font-semibold text-foreground transition-colors hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+            Explore the investigations
+          </a>
         </motion.div>
       </div>
 
@@ -171,32 +162,6 @@ export function Hero() {
         </div>
       </motion.div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={booted ? { opacity: 1 } : { opacity: 0 }}
-        transition={{ ...EXPO_FAST, delay: shouldReduceMotion ? 0 : 0.86 }}
-        className="absolute bottom-14 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-1.5 pointer-events-none"
-        aria-hidden="true"
-      >
-        <span className="font-mono text-[9px] tracking-[0.4em] text-muted-2">
-          ENTER THE RECORD
-        </span>
-        <motion.span
-          animate={
-            shouldReduceMotion
-              ? { opacity: 0.7 }
-              : { y: [0, 5, 0], opacity: [0.3, 1, 0.3] }
-          }
-          transition={
-            shouldReduceMotion
-              ? { duration: 0 }
-              : { repeat: Infinity, duration: 1.8, ease: "easeInOut" }
-          }
-          className="text-primary text-xs"
-        >
-          ▼
-        </motion.span>
-      </motion.div>
     </section>
   );
 }

@@ -39,7 +39,7 @@ interface DayBucket {
   almayadeen: number;
   channel_14: number;
   total: number;
-  isContradiction: boolean;
+  allThreePublished: boolean;
 }
 
 interface DayBriefing {
@@ -194,29 +194,22 @@ export function MediaNarrativeTimeline() {
       const almayadeen = enabledSources.almayadeen ? row.almayadeen : 0;
       const channel_14 = enabledSources.channel_14 ? row.channel_14 : 0;
 
-      const activeSources = [
-        row.almanar > 0,
-        row.almayadeen > 0,
-        row.channel_14 > 0,
-      ].filter(Boolean).length;
-
       return {
         date: row.date,
         almanar,
         almayadeen,
         channel_14,
         total: almanar + almayadeen + channel_14,
-        isContradiction: activeSources === 3,
+        allThreePublished: almanar > 0 && almayadeen > 0 && channel_14 > 0,
       };
     });
   }, [summaryData, enabledSources]);
 
-  // ---------- Contradiction density ----------
-  const contradictionDensity = useMemo(() => {
-    if (buckets.length === 0) return 0;
-    const contradictionCount = buckets.filter((b) => b.isContradiction).length;
-    return Math.round((contradictionCount / buckets.length) * 100);
+  const publishingOverlap = useMemo(() => {
+    const overlapDays = buckets.filter((b) => b.allThreePublished).length;
+    return buckets.length ? Math.round((overlapDays / buckets.length) * 100) : null;
   }, [buckets]);
+  const allSourcesEnabled = Object.values(enabledSources).every(Boolean);
 
   // ---------- Y scale ----------
   const maxCount = useMemo(() => {
@@ -423,8 +416,8 @@ export function MediaNarrativeTimeline() {
 
       ctx.globalAlpha = 1;
 
-      // Contradiction highlight: amber top marker
-      if (bucket.isContradiction) {
+      // Mark days when all three outlets published.
+      if (bucket.allThreePublished) {
         const topY = valueToY(bucket.total);
         ctx.fillStyle = "#f59e0b";
         ctx.globalAlpha = 0.9;
@@ -719,21 +712,12 @@ export function MediaNarrativeTimeline() {
   // ---------- Render ----------
   return (
     <div className="relative w-full select-none" ref={containerRef}>
-      {/* Contradiction density metric */}
-      <div className="flex items-center gap-3 mb-3 px-1">
-        <div className="flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 rounded px-2.5 py-1">
-          <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-          <span className="font-mono text-[10px] tracking-wider text-amber-400 uppercase">
-            Contradiction Density
-          </span>
-          <span className="font-mono text-sm font-bold text-amber-300">
-            {contradictionDensity}%
-          </span>
-        </div>
-        <span className="font-mono text-[9px] text-gray-600">
-          Days where all 3 sources covered same events with different framing
-        </span>
-      </div>
+      {allSourcesEnabled && !loading && !error && publishingOverlap !== null && (
+        <p className="mb-3 px-1 text-sm leading-relaxed text-muted">
+          <strong className="font-mono tabular-nums text-archive">{publishingOverlap}%</strong>{" "}
+          of days with an indexed post had posts from all three outlets.
+        </p>
+      )}
 
       {/* Controls bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
@@ -882,9 +866,9 @@ export function MediaNarrativeTimeline() {
                   <span className="font-mono text-[9px] text-gray-500">TOTAL</span>
                   <span className="font-mono text-[10px] text-white font-bold">{hoveredBucket.total}</span>
                 </div>
-                {hoveredBucket.isContradiction && (
+                {hoveredBucket.allThreePublished && (
                   <p className="mt-1 font-mono text-[8px] text-amber-400 uppercase tracking-wider">
-                    Contradiction day
+                    All three outlets published
                   </p>
                 )}
               </div>
@@ -901,10 +885,12 @@ export function MediaNarrativeTimeline() {
             <span className="font-mono text-[9px] text-gray-500">{src.label}</span>
           </div>
         ))}
-        <div className="flex items-center gap-1.5">
-          <span className="w-4 h-0.5 bg-amber-500 rounded" />
-          <span className="font-mono text-[9px] text-gray-500">Contradiction marker</span>
-        </div>
+        {allSourcesEnabled && (
+          <div className="flex items-center gap-1.5">
+            <span className="w-4 h-0.5 rounded bg-archive" />
+            <span className="text-xs text-muted">All three outlets published</span>
+          </div>
+        )}
       </div>
 
       {/* Instructions */}

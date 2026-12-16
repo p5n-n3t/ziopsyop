@@ -20,17 +20,17 @@ const CLAIMS = [
     verdictColor: "text-archive",
     detail:
       "The answer changes with the selected baseline: October 8 cross-border strikes, the October 7 regional war, or the longer occupation and strike history. The publisher corpus measures how initiation was framed; it does not by itself adjudicate the legal question.",
-    sourceLabel: "TEST THE TIMELINE",
+    sourceLabel: "Read the investigation’s synthesis",
     href: "/synthesis",
   },
   {
     claim: "IDF targets only militants",
-    verdict: "REFUTED",
-    verdictColor: "text-threat",
+    verdict: "Evidence of civilian destruction",
+    verdictColor: "text-archive",
     detail:
-      "Amnesty's evidence work documents extensive destruction of civilian structures in southern Lebanon, including destruction after the ceasefire. That record refutes the literal claim that only militants were hit; it does not make every individual strike unlawful without incident-level review.",
-    sourceLabel: "SOURCE LEDGER",
-    href: "/sources",
+      "Amnesty International documented extensive destruction of civilian structures in southern Lebanon, including demolitions after the ceasefire. Assessing who was targeted in an individual strike requires evidence about that strike.",
+    sourceLabel: "Read the Amnesty investigation",
+    href: "https://www.amnesty.org/en/latest/research/2025/08/israel-lebanon-extensive-destruction/",
   },
   {
     claim: "Ceasefire was observed",
@@ -38,8 +38,8 @@ const CLAIMS = [
     verdictColor: "text-threat",
     detail:
       "Post-ceasefire positions, strikes and deadline extensions are documented across official and independent records. The exhibit tests each dated incident rather than treating the word 'ceasefire' as proof that fire stopped.",
-    sourceLabel: "SOURCE LEDGER",
-    href: "/sources",
+    sourceLabel: "Compare coverage of documented incidents",
+    href: "#event-coverage",
   },
 ];
 
@@ -51,55 +51,33 @@ export function MediaWarContent() {
         <PageIntro
           marker="PART III // COMPETING MEDIA SYSTEMS"
           title="THE MEDIA BATTLEFIELD"
-          systemLine="WHO PUBLISHED · WHO OMITTED · WHO REFRAMED"
           accent="var(--threat)"
-          description="A day-level comparison of rival publication systems around the same conflict record—built to distinguish measured output, documented omissions, and interpretation."
+          description="See how news outlets in Arabic, Hebrew, and English covered the war in Lebanon. Compare what they published, the words they used, and the incidents they reported."
         />
       </section>
 
-      {/* Thesis Card */}
-      <section className="max-w-4xl mx-auto px-4 md:px-6 mt-14">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          <TracedCard traceColor="var(--threat)" className="p-6 md:p-8">
-            <p className="font-mono text-[9px] tracking-[0.4em] text-threat mb-3">
-              THESIS
-            </p>
-            <p className="text-sm md:text-base text-foreground leading-relaxed">
-              Twenty news sources in Arabic, Hebrew and English. Israeli right-wing channels
-              (Channel 14, Ynet, ILTV) on one end. Lebanese resistance outlets
-              (Al-Manar, Al Mayadeen) on the other. Israeli centrist press (Haaretz,
-              Kan 11) and Arab48 in between. None is a neutral truth machine — but
-              the gap between them is measurable, and that gap is the evidence.
-            </p>
-            <p className="mt-4 text-sm text-muted leading-relaxed">
-              The archive contains more than 1.47 million messages in Arabic, Hebrew and
-              English. The exhibits compare daily publication volume, monthly framing
-              rates and coverage around four documented events. Each comparison identifies
-              the sources it covers.
-            </p>
-            <p className="mt-4 font-mono text-[10px] tracking-[0.2em] text-threat">
-              THE RECORD SPEAKS. THE CONTRADICTIONS ARE THE EVIDENCE.
-            </p>
-          </TracedCard>
-        </motion.div>
-      </section>
+      <nav aria-label="On this page" className="mx-auto flex max-w-5xl flex-wrap justify-center gap-x-6 gap-y-2 px-4 text-sm">
+        {[
+          ["#publication-timeline", "Daily publishing"],
+          ["#source-spectrum", "Compare language"],
+          ["#event-coverage", "Event coverage"],
+          ["#claims", "Claims under review"],
+        ].map(([href, label]) => (
+          <a key={href} href={href} className="inline-flex min-h-11 items-center text-foreground underline decoration-borderc underline-offset-4 hover:decoration-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            {label}
+          </a>
+        ))}
+      </nav>
 
       {/* Narrative Timeline */}
-      <section className="max-w-7xl mx-auto px-4 md:px-6 mt-10">
+      <section id="publication-timeline" className="max-w-7xl mx-auto px-4 md:px-6 mt-10 scroll-mt-24">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <p className="font-mono text-[10px] tracking-[0.4em] text-muted-2 mb-3">
-            {"// EX-MW-01 — DAY-BY-DAY NARRATIVE COMPARISON"}
-          </p>
+          <h2 className="mb-3 text-lg font-semibold text-foreground">Daily publishing across three outlets</h2>
           <MediaNarrativeTimeline />
         </motion.div>
       </section>
@@ -149,13 +127,13 @@ export function MediaWarContent() {
         <ContradictionRegistry />
       </section>
 
-      <section className="max-w-5xl mx-auto px-4 md:px-6 mt-10">
+      <section id="source-spectrum" className="max-w-5xl mx-auto px-4 md:px-6 mt-10 scroll-mt-24">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
           <SourceSpectrumChart />
         </motion.div>
       </section>
 
-      <section className="max-w-5xl mx-auto px-4 md:px-6 mt-10">
+      <section id="event-coverage" className="max-w-5xl mx-auto px-4 md:px-6 mt-10 scroll-mt-24">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
           <EventCoverageComparison />
         </motion.div>
@@ -173,7 +151,7 @@ export function MediaWarContent() {
       <LanguageRhetoric />
 
       {/* Claims under review */}
-      <section className="max-w-5xl mx-auto px-4 md:px-6 mt-14">
+      <section id="claims" className="max-w-5xl mx-auto px-4 md:px-6 mt-14 scroll-mt-24">
         <h2 className="mb-6 font-sans text-xl font-bold text-foreground">Claims under review</h2>
         <div className="grid gap-6 md:grid-cols-3">
           {CLAIMS.map((item, i) => {
@@ -188,9 +166,9 @@ export function MediaWarContent() {
                   </span>
                 </div>
                 <blockquote className="mt-5 font-sans text-base font-semibold leading-snug text-foreground">“{item.claim}”</blockquote>
-                <span className="mt-4 w-fit border px-2 py-1 font-mono text-[10px] font-bold tracking-[0.16em]" style={{ color: verdictTone, borderColor: verdictTone }}>{item.verdict}</span>
+                <span className="mt-4 w-fit border px-2 py-1 text-xs font-semibold" style={{ color: verdictTone, borderColor: verdictTone }}>{item.verdict}</span>
                 <p className="mt-4 flex-1 text-sm leading-relaxed text-muted">{item.detail}</p>
-                <Link href={item.href} className="mt-5 border-t border-borderc pt-3 font-mono text-[10px] text-[var(--zio-mint)] hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">[{item.sourceLabel} →]</Link>
+                <Link href={item.href} className="mt-5 border-t border-borderc pt-3 text-sm text-[var(--zio-mint)] underline underline-offset-4 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">{item.sourceLabel}</Link>
               </article>
             );
           })}
@@ -216,9 +194,6 @@ export function MediaWarContent() {
             series covers 13 channels from October 2022 through October 2026 and uses
             messages as its denominator. The daily publication timeline draws on a
             separate three-publisher event index.
-          </p>
-          <p className="mt-3 font-mono text-[9px] tracking-[0.2em] text-muted-2">
-            EVERY CLAIM SHOULD BE TRACEABLE. EVERY GAP STAYS VISIBLE.
           </p>
         </motion.div>
       </section>
