@@ -1,7 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { motion } from "framer-motion";
 import { PageShell } from "@/components/PageShell";
 import { PartIHeader } from "@/components/PartIHeader";
 import { StatsOverview } from "@/components/StatsOverview";
@@ -17,70 +16,6 @@ import { TracedCard } from "@/components/fx/TracedCard";
 import { DecryptText } from "@/components/fx/DecryptText";
 import { PixelReveal } from "@/components/fx/PixelReveal";
 import type { AnalysisData } from "@/lib/reddit";
-import { trackEvent } from "@/lib/analytics";
-
-function DiscordLightbox() {
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      {/* thumbnail */}
-      <button
-        onClick={() => { setOpen(true); trackEvent("discord_lightbox_open"); }}
-        className="group relative mt-3 block w-full max-w-xs rounded border border-threat/40 overflow-hidden hover:border-threat/70 transition-colors cursor-zoom-in"
-        aria-label="Expand Discord DM screenshot"
-      >
-        <img
-          src="/discord.png"
-          alt="Discord DM — Klar admits mutual coordination team"
-          className="w-full h-auto opacity-80 group-hover:opacity-100 transition-opacity"
-        />
-        <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity">
-          <span className="font-mono text-[10px] tracking-[0.2em] text-primary border border-primary/50 px-2 py-1">EXPAND</span>
-        </div>
-      </button>
-      <p className="text-[10px] text-muted-2 italic mt-1">
-        Discord DM — &ldquo;Klar&rdquo; admits coordination team. Account deleted next day.
-      </p>
-
-      {/* lightbox */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[9990] flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm"
-            onClick={() => setOpen(false)}
-          >
-            <motion.div
-              initial={{ scale: 0.88, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.92, opacity: 0 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="relative max-w-2xl w-full rounded-md border border-threat/50 overflow-hidden shadow-2xl"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between px-3 py-2 bg-black/80 border-b border-threat/30">
-                <span className="font-mono text-[10px] tracking-[0.25em] text-threat">EXHIBIT A — DIRECT ADMISSION</span>
-                <button
-                  onClick={() => setOpen(false)}
-                  className="text-muted-2 hover:text-foreground font-mono text-xs"
-                  aria-label="Close"
-                >✕</button>
-              </div>
-              <img
-                src="/discord.png"
-                alt="Discord DM screenshot showing admin Klar admitting mutual coordination team"
-                className="w-full h-auto"
-              />
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
-  );
-}
 
 /** Section label — the narrative spine connecting exhibits into one case. */
 function CaseStep({
@@ -131,67 +66,6 @@ export function PartIView({ data }: { data: AnalysisData }) {
           <section aria-label="Dataset overview" className="pt-4">
             <StatsOverview overview={data.overview} />
           </section>
-
-          {/* origin + case file — compressed to one viewport */}
-          <PixelReveal>
-            <TracedCard traceColor="var(--threat)" className="p-4 md:p-5 border-l-2 border-l-threat">
-              <div className="flex items-center gap-3 mb-3">
-                <span className="stamp text-threat">ORIGIN</span>
-                <span className="font-mono text-[10px] tracking-[0.25em] text-muted-2">r/ForbiddenBromance · 2019—2026</span>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-4">
-                {/* left: narrative + DM quotes */}
-                <div className="space-y-3 text-sm text-muted leading-relaxed">
-                  <p>
-                    A Reddit community called{" "}
-                    <strong className="text-foreground">r/ForbiddenBromance</strong>{" "}
-                    claimed grassroots Lebanese-Israeli dialogue. The timing was wrong.
-                    The demographics were wrong. The messaging was uniform.
-                    102,610 artifacts across 83 months later — the verdict was clear.
-                  </p>
-
-                  <div className="rounded border border-borderc bg-black/40 p-3 font-mono text-xs">
-                    <p className="text-threat tracking-[0.18em] mb-2 text-[9px]">DIRECT QUOTES — DISCORD DM:</p>
-                    <p className="text-foreground mb-1">&ldquo;we have a mutual coordination team&rdquo;</p>
-                    <p className="text-foreground">&ldquo;i run the day to day on the server&rdquo;</p>
-                    <p className="mt-2 text-muted-2 text-[9px]">Account deleted the next day.</p>
-                  </div>
-
-                  <div className="rounded border border-borderc bg-black/30 p-3 font-mono text-[10px] space-y-1">
-                    <p className="text-threat tracking-[0.18em] text-[9px] mb-2">ASSESSMENT:</p>
-                    <p className="text-muted">▸ Centralized coordination confirmed</p>
-                    <p className="text-muted">▸ Dedicated operational management</p>
-                    <p className="text-muted">▸ Asset burned within 24h of exposure</p>
-                    <p className="text-muted">▸ Consistent with Unit 8200 methodology</p>
-                  </div>
-                </div>
-
-                {/* right: thumbnail + hypotheses */}
-                <div className="flex flex-col gap-3">
-                  <DiscordLightbox />
-
-                  <div className="rounded border border-archive/25 bg-archive/[0.03] p-3">
-                    <p className="font-mono text-[9px] tracking-[0.25em] text-archive mb-2">FIVE FALSIFIABLE CLAIMS:</p>
-                    <ol className="space-y-1 font-mono text-[10px] text-muted">
-                      {[
-                        "H1 — Activity tracks military events, not user growth",
-                        "H2 — Spikes are statistically anomalous",
-                        "H3 — Agenda is set top-down, not by users",
-                        "H4 — The 'Lebanese' community is not Lebanese",
-                        "H5 — A small cadre produces the bulk of content",
-                      ].map((h) => (
-                        <li key={h} className="flex gap-1.5">
-                          <span className="text-primary shrink-0">▸</span>
-                          <span>{h}</span>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-                </div>
-              </div>
-            </TracedCard>
-          </PixelReveal>
 
           {/* H1 */}
           <CaseStep
