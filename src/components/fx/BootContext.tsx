@@ -1,6 +1,8 @@
 "use client";
 import { createContext, useContext } from "react";
 
-// true = already booted (default so non-home pages don't gate)
-export const BootContext = createContext(true);
-export const useBooted = () => useContext(BootContext);
+export const BootContext = createContext({
+  booted: true,
+  watchIntro: () => {},
+});
+export const useBoot = () => useContext(BootContext);

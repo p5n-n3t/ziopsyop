@@ -1,49 +1,65 @@
 "use client";
+import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 import { useState, useEffect, useCallback } from "react";
-import { ZioBootSequence } from "@/components/fx/boot/zio-boot-sequence";
+import { WelcomeSequence } from "@/components/fx/boot/WelcomeSequence";
 import { BootContext } from "@/components/fx/BootContext";
 
+const ZioBootSequence = dynamic(
+  () => import("@/components/fx/boot/zio-boot-sequence").then((module) => module.ZioBootSequence),
+  { ssr: false, loading: () => <div className="fixed inset-0 z-50 bg-background" aria-hidden="true" /> },
+);
+
+type Phase = "site" | "welcome" | "cinematic";
+
 export function BootGate({ children }: { children: React.ReactNode }) {
-  const [booted, setBooted] = useState<boolean | null>(null);
+  const pathname = usePathname();
+  const [phase, setPhase] = useState<Phase>("site");
   const [revealing, setRevealing] = useState(false);
 
   useEffect(() => {
-    // Only an initial load at `/` can trigger the sequence. Entering the
-    // homepage later via client-side navigation does not arm it. A real page
-    // load at `/` always replays the sequence.
-    setBooted(window.location.pathname !== "/");
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (window.location.pathname !== "/" || motion.matches) return;
+    const frame = window.requestAnimationFrame(() => setPhase("welcome"));
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   const handleComplete = useCallback(() => {
-    setBooted(true);
+    setPhase("site");
+    setRevealing(false);
   }, []);
 
   const handleHandoffStart = useCallback(() => {
     setRevealing(true);
   }, []);
 
-  if (booted === null) {
-    return <div className="fixed inset-0 bg-background" aria-hidden="true" />;
-  }
+  const watchIntro = useCallback(() => {
+    setRevealing(false);
+    setPhase("cinematic");
+  }, []);
 
-  const heroVisible = booted || revealing;
+  const activePhase = pathname === "/" ? phase : "site";
+  const siteVisible = activePhase === "site" || revealing;
 
   return (
-    <BootContext.Provider value={heroVisible}>
+    <BootContext.Provider value={{ booted: siteVisible, watchIntro }}>
       <div
-        aria-hidden={!heroVisible}
-        inert={!heroVisible}
-        className={heroVisible ? undefined : "pointer-events-none select-none"}
+        aria-hidden={!siteVisible}
+        inert={!siteVisible}
+        className={siteVisible ? undefined : "pointer-events-none select-none"}
       >
         {children}
       </div>
-      {!booted ? (
+      {activePhase === "welcome" && (
+        <WelcomeSequence onComplete={handleComplete} onWatchIntro={watchIntro} />
+      )}
+      {activePhase === "cinematic" && (
         <ZioBootSequence
           skipDelaySeconds={0}
           onHandoffStart={handleHandoffStart}
           onComplete={handleComplete}
         />
-      ) : null}
+      )}
     </BootContext.Provider>
   );
 }

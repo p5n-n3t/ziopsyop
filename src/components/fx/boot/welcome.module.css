@@ -1,0 +1,106 @@
+/* Hallmark: atmospheric dossier. The ASCII eye is the focal point. */
+/* Critique: Isolate the eye and place the flashes at the edges of the frame. */
+.welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: clip;
+  color: var(--zio-mint);
+}
+
+.trace {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: clamp(0.62rem, 1.3vw, 1rem);
+  line-height: 1.9;
+  white-space: pre;
+  opacity: 0.22;
+  animation: signal 3s ease-in-out both;
+}
+
+.trace:nth-child(1) { top: 13%; left: 6%; }
+.trace:nth-child(2) { top: 24%; right: 7%; animation-delay: 120ms; }
+.trace:nth-child(3) { bottom: 20%; left: 13%; animation-delay: 200ms; }
+.trace:nth-child(4) { right: 8%; bottom: 13%; animation-delay: 280ms; }
+
+.mark { position: relative; }
+
+.eye {
+  animation: blink 3s both;
+}
+
+.eyelid {
+  position: absolute;
+  top: calc(50% - 1.65rem);
+  inset-inline: 16%;
+  border-top: 1px dashed var(--zio-mint);
+  animation: closed 3s both;
+}
+
+.letters {
+  display: flex;
+  justify-content: center;
+  gap: 1.7rem;
+  margin-top: 1rem;
+  color: var(--zio-mint);
+  font: 500 0.65rem var(--font-mono);
+}
+
+.letters span { animation: letter 720ms ease-out both; }
+.letters span:nth-child(2) { animation-delay: 130ms; }
+.letters span:nth-child(3) { animation-delay: 260ms; }
+
+.watch {
+  position: absolute;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  min-block-size: 2.75rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.watch:hover { border-color: var(--zio-mint); }
+.watch:focus-visible { outline: 2px solid var(--zio-mint); outline-offset: 3px; }
+.watch:active { background: var(--surface-2); }
+.watch:disabled { opacity: 0.65; cursor: default; }
+
+@keyframes blink {
+  0%, 15%, 24%, 39%, 48%, 65%, 74%, 100% { transform: scaleY(1); opacity: 1; }
+  19%, 20%, 43%, 44%, 69%, 70% { transform: scaleY(0.04); opacity: 0.12; }
+}
+
+@keyframes closed {
+  0%, 15%, 24%, 39%, 48%, 65%, 74%, 100% { opacity: 0; }
+  19%, 20%, 43%, 44%, 69%, 70% { opacity: 0.8; }
+}
+
+@keyframes signal {
+  0%, 15%, 45%, 67%, 100% { opacity: 0.22; transform: translateX(0); }
+  18%, 48%, 70% { opacity: 0.6; transform: translateX(4px); }
+  25%, 55%, 76% { opacity: 0.28; transform: translateX(-2px); }
+}
+
+@keyframes letter {
+  from { opacity: 0; transform: translateY(0.25rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trace, .eye, .letters span { animation: none; }
+  .eyelid { display: none; animation: none; }
+}

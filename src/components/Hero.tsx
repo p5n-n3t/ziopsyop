@@ -6,7 +6,7 @@ import { DecryptText } from "@/components/fx/DecryptText";
 import { GlitchWordmark } from "@/components/fx/GlitchWordmark";
 import { AnimatedEye } from "@/components/fx/AnimatedEye";
 import type { Transition } from "framer-motion";
-import { useBooted } from "@/components/fx/BootContext";
+import { useBoot } from "@/components/fx/BootContext";
 
 const TICKER_ITEMS = [
   "PART I — 102,610 DATA POINTS INGESTED",
@@ -21,7 +21,7 @@ const TICKER_ITEMS = [
 ];
 
 export function Hero() {
-  const booted = useBooted();
+  const { booted, watchIntro } = useBoot();
   const shouldReduceMotion = useReducedMotion() ?? false;
 
   const EXPO: Transition = shouldReduceMotion
@@ -131,11 +131,14 @@ export function Hero() {
           initial={{ opacity: 0 }}
           animate={booted ? { opacity: 1 } : { opacity: 0 }}
           transition={{ ...EXPO_FAST, delay: shouldReduceMotion ? 0 : 0.52 }}
-          className="mt-6"
+          className="mt-6 flex flex-col items-center gap-1"
         >
           <a href="#investigations" className="inline-flex min-h-11 items-center rounded border border-primary/50 bg-surface px-5 text-sm font-semibold text-foreground transition-colors hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
             Explore the investigations
           </a>
+          <button type="button" onClick={watchIntro} className="min-h-11 px-3 text-xs text-muted underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            Watch intro
+          </button>
         </motion.div>
       </div>
 
