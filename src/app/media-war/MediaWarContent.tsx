@@ -77,11 +77,10 @@ export function MediaWarContent() {
               the gap between them is measurable, and that gap is the evidence.
             </p>
             <p className="mt-4 text-sm text-muted leading-relaxed">
-              1.47 million indexed messages across 20 multilingual sources — Arabic,
-              Hebrew, and English — parsed message by message, compared at day grain,
-              and checked against UNIFIL-documented incident records. The question is
-              not which feed to believe wholesale, but what each one amplified, reframed,
-              or omitted.
+              The archive contains more than 1.47 million messages in Arabic, Hebrew and
+              English. The exhibits compare daily publication volume, monthly framing
+              rates and coverage around four documented events. Each comparison identifies
+              the sources it covers.
             </p>
             <p className="mt-4 font-mono text-[10px] tracking-[0.2em] text-threat">
               THE RECORD SPEAKS. THE CONTRADICTIONS ARE THE EVIDENCE.
@@ -115,9 +114,9 @@ export function MediaWarContent() {
           className="grid grid-cols-3 gap-4"
         >
           {[
-            { value: "1.47M+", label: "MESSAGES ANALYZED", color: "text-primary", traceColor: "lime" },
+            { value: "1.51M", label: "NORMALIZED MESSAGES", color: "text-primary", traceColor: "lime" },
             { value: "20", label: "NEWS SOURCES · 3 LANGUAGES", color: "text-purple-400", traceColor: "purple" },
-            { value: "21.6×", label: "TERROR-FRAMING GAP · CH14 vs AL-MANAR", color: "text-threat", traceColor: "var(--threat)" },
+            { value: "16", label: "CHANNELS IN SOURCE SPECTRUM", color: "text-threat", traceColor: "var(--threat)" },
           ].map((stat) => (
             <TracedCard
               key={stat.label}
@@ -212,8 +211,8 @@ export function MediaWarContent() {
             DATA SOURCE
           </p>
           <p className="mt-2 text-xs text-muted leading-relaxed max-w-lg mx-auto">
-            The archive contains 1.47 million messages from 20 multilingual sources.
-            Source Spectrum compares 15 channels per 1,000 words. The monthly framing
+            The 20 normalized channel exports contain 1,507,524 messages.
+            Source Spectrum compares Lebanon-relevant messages from 16 channels per 1,000 words. The monthly framing
             series covers 13 channels from October 2022 through October 2026 and uses
             messages as its denominator. The daily publication timeline draws on a
             separate three-publisher event index.

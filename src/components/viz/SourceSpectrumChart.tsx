@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { TracedCard } from "@/components/fx/TracedCard";
 
 // Source definitions — ordered top to bottom
@@ -15,6 +15,7 @@ const SOURCE_ORDER = [
   "cnn_en",
   "middle_east_eye_en",
   "al_jazeera_en",
+  "al_jazeera_ar",
   "al_mayadeen_en",
   "almanar_en",
   "al_jadeed_ar",
@@ -29,10 +30,11 @@ const SOURCE_LABELS: Record<string, string> = {
   ynet_he: "Ynet (HE)",
   times_of_israel_en: "Times of Israel",
   haaretz_he: "Haaretz (HE)",
-  haaretz_en: "Haaretz EN · Israeli centrist",
+  haaretz_en: "Haaretz (EN)",
   cnn_en: "CNN",
   middle_east_eye_en: "Middle East Eye",
   al_jazeera_en: "Al Jazeera EN",
+  al_jazeera_ar: "Al Jazeera (AR)",
   al_mayadeen_en: "Al Mayadeen EN",
   almanar_en: "Al-Manar EN",
   al_jadeed_ar: "Al Jadeed (AR)",
@@ -52,6 +54,7 @@ function sourceColor(key: string): string {
 interface FramingData {
   [source: string]: {
     total_words: number;
+    total_msgs_included: number;
     terror_framing: number;
     civilian_casualties: number;
     human_shields?: number;
@@ -67,6 +70,8 @@ export function SourceSpectrumChart() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [data, setData] = useState<FramingData | null>(null);
   const [dims, setDims] = useState({ w: 700, h: 480 });
+  const hasData = data !== null;
+  const reduceMotion = useReducedMotion();
   const [hovered, setHovered] = useState<string | null>(null);
   const hoveredRef = useRef<string | null>(null);
   const animDoneRef = useRef(false);
@@ -94,7 +99,7 @@ export function SourceSpectrumChart() {
     });
     if (containerRef.current) obs.observe(containerRef.current);
     return () => obs.disconnect();
-  }, []);
+  }, [hasData]);
 
   // Canvas draw + animate
   useEffect(() => {
@@ -145,7 +150,6 @@ export function SourceSpectrumChart() {
         ctx!.fillStyle = "rgba(255,255,255,0.3)";
         ctx!.fillText(v.toFixed(1), x, H - MARGIN_BOTTOM + 6);
       });
-
       // X-axis label
       ctx!.fillStyle = "rgba(255,255,255,0.2)";
       ctx!.font = `${Math.max(8, W * 0.011)}px monospace`;
@@ -207,29 +211,9 @@ export function SourceSpectrumChart() {
           ? `bold ${Math.max(9, W * 0.013)}px monospace`
           : `${Math.max(9, W * 0.013)}px monospace`;
         ctx!.fillStyle = isHov ? color : (isHaaretzEN ? "#4ade80cc" : "rgba(255,255,255,0.55)");
-        ctx!.fillText(label, LABEL_W - 10, rowY);
+        ctx!.fillText(label, LABEL_W - 10, rowY, LABEL_W - 14);
       });
 
-      // Legend
-      const legendItems = [
-        { color: "#f4a261", label: "Israeli right-wing" },
-        { color: "#4ade80", label: "Israeli centrist" },
-        { color: "#94a3b8", label: "Western / regional" },
-        { color: "#3ee6c1", label: "Lebanese" },
-      ];
-      let lx = LABEL_W;
-      ctx!.font = `${Math.max(8, W * 0.011)}px monospace`;
-      ctx!.textBaseline = "middle";
-      ctx!.textAlign = "left";
-      legendItems.forEach((li) => {
-        ctx!.fillStyle = li.color;
-        ctx!.beginPath();
-        ctx!.arc(lx + 5, MARGIN_TOP - 14, 4, 0, Math.PI * 2);
-        ctx!.fill();
-        ctx!.fillStyle = "rgba(255,255,255,0.4)";
-        ctx!.fillText(li.label, lx + 13, MARGIN_TOP - 14);
-        lx += li.label.length * 6.5 + 20;
-      });
     }
 
     const DURATION = 1400;
@@ -245,14 +229,19 @@ export function SourceSpectrumChart() {
       else animDoneRef.current = true;
     }
 
-    animDoneRef.current = false;
+    animDoneRef.current = !!reduceMotion;
     drawRef.current = draw;
-    rafRef.current = requestAnimationFrame(animate);
+    if (reduceMotion) {
+      progressRef.current = 1;
+      draw(1);
+    } else {
+      rafRef.current = requestAnimationFrame(animate);
+    }
     return () => {
       cancelAnimationFrame(rafRef.current);
       drawRef.current = null;
     };
-  }, [data, dims]);
+  }, [data, dims, reduceMotion]);
 
   // Redraw on hover without restarting animation
   useEffect(() => {
@@ -276,14 +265,12 @@ export function SourceSpectrumChart() {
   }
 
   // Compute stats for the legend strip
-  const iltv = data?.["iltv_en"]?.terror_framing ?? 2.5;
-  const almanarAR = data?.["almanar_ar"]?.terror_framing ?? 0.07;
-  const haaretzEN = data?.["haaretz_en"]?.terror_framing;
-  const ch14 = data?.["channel_14_he"]?.terror_framing ?? 1.51;
+  const featuredSources = ["iltv_en", "channel_14_he", "haaretz_en", "almanar_ar"];
+  const includedMessages = data && Object.values(data).reduce((sum, row) => sum + row.total_msgs_included, 0);
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6 }}
@@ -295,7 +282,7 @@ export function SourceSpectrumChart() {
               {"// EX-MW-04 — SOURCE FRAMING SPECTRUM"}
             </p>
             <p className="font-mono text-sm md:text-base font-bold text-foreground">
-              TERROR FRAMING RATE — ALL SOURCES · PER 1,000 WORDS
+              TERROR FRAMING IN LEBANON COVERAGE · PER 1,000 WORDS
             </p>
           </div>
           <div className="font-mono text-right text-[8px] tracking-[0.15em] text-muted-2">
@@ -306,12 +293,25 @@ export function SourceSpectrumChart() {
 
         {!data ? (
           <div className="flex items-center justify-center" style={{ height: dims.h }}>
-            <p className="font-mono text-[10px] tracking-[0.3em] text-muted-2 animate-pulse">
+            <p className="font-mono text-[10px] tracking-[0.3em] text-muted-2 motion-safe:animate-pulse">
               LOADING SPECTRUM...
             </p>
           </div>
         ) : (
           <div ref={containerRef} className="w-full">
+            <ul aria-label="Source groups" className="flex flex-wrap gap-x-4 gap-y-2 font-mono text-[10px] text-muted">
+              {[
+                ["channel_14_he", "Israeli right-wing"],
+                ["haaretz_en", "Israeli centrist"],
+                ["al_jazeera_ar", "Western / regional"],
+                ["almanar_ar", "Lebanese"],
+              ].map(([sourceId, label]) => (
+                <li key={sourceId} className="flex items-center gap-1.5">
+                  <span aria-hidden="true" className="size-2 rounded-full" style={{ backgroundColor: sourceColor(sourceId) }} />
+                  {label}
+                </li>
+              ))}
+            </ul>
             <canvas
               ref={canvasRef}
               style={{ width: "100%", height: dims.h }}
@@ -325,37 +325,24 @@ export function SourceSpectrumChart() {
         {/* Stat strip */}
         {data && (
           <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-3">
-            {[
-              { label: "ILTV (highest)", value: iltv.toFixed(2), color: "#f4a261" },
-              { label: "Channel 14", value: ch14.toFixed(2), color: "#f4a261" },
-              ...(haaretzEN ? [{ label: "Haaretz EN", value: haaretzEN.toFixed(2), color: "#4ade80" }] : []),
-              { label: "Al-Manar (AR)", value: almanarAR.toFixed(2), color: "#3ee6c1" },
-            ].map((s) => (
-              <div key={s.label} className="border border-borderc rounded p-2 text-center">
-                <p className="font-mono text-xs md:text-sm font-bold tabular-nums" style={{ color: s.color }}>
-                  {s.value}
+            {featuredSources.filter((id) => data[id]).map((id) => (
+              <div key={id} className="border border-borderc rounded p-2 text-center">
+                <p className="font-mono text-xs md:text-sm font-bold tabular-nums" style={{ color: sourceColor(id) }}>
+                  {data[id].terror_framing.toFixed(2)}
                 </p>
-                <p className="font-mono text-[8px] tracking-[0.15em] text-muted-2 mt-0.5">{s.label.toUpperCase()}</p>
+                <p className="font-mono text-[8px] tracking-[0.15em] text-muted-2 mt-0.5">{SOURCE_LABELS[id].toUpperCase()}</p>
               </div>
             ))}
           </div>
         )}
 
-        <p className="mt-4 font-mono text-[9px] tracking-[0.15em] text-muted-2 leading-relaxed">
-          METHODOLOGY: keyword hits / total words × 1,000. Word normalization removes the volume
-          advantage of high-output channels. The gap between ILTV ({iltv.toFixed(2)}) and
-          Al-Manar AR ({almanarAR.toFixed(2)}) is{" "}
-          <span className="text-archive font-bold">
-            {almanarAR > 0 ? (iltv / almanarAR).toFixed(0) : "∞"}×
-          </span>
-          .{" "}
-          {haaretzEN !== undefined && (
-            <>
-              Haaretz EN at {haaretzEN.toFixed(2)} sits closer to Lebanese outlets than
-              to Israeli right-wing peers — proving the gap is editorial, not national.
-            </>
-          )}
-        </p>
+        {includedMessages ? (
+          <p className="mt-4 font-mono text-[10px] leading-relaxed text-muted">
+            {includedMessages.toLocaleString("en-US")} messages classified as relevant to Lebanon.
+            Rates divide dictionary matches by the word count of those messages for each channel,
+            then multiply by 1,000.
+          </p>
+        ) : null}
       </TracedCard>
     </motion.div>
   );

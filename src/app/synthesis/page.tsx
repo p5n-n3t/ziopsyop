@@ -74,12 +74,12 @@ export default function SynthesisPage() {
             <BrandedText text="03 — The Media Battlefield" />
           </h2>
           <p className="text-gray-300 leading-relaxed">
-            Part III places 1.47 million indexed messages from 20 multilingual sources — including
+            Part III places more than 1.47 million messages from 20 multilingual sources — including
             Israeli right-wing, centrist, and public broadcasting channels alongside Lebanese and
-            regional outlets — beside the Reddit and Discord records. It measures terror-framing
-            density (21.6× gap between Channel 14 and Al-Manar, per word), civilian-casualty
-            coverage (10× gap), and event-level silence verified against UNIFIL-documented incidents.
-            Haaretz and Kan 11 prove the gap is editorial, not cultural.
+            regional outlets — beside the Reddit and Discord records. In the Lebanon-relevant
+            sample, Channel 14 Hebrew records 1.87 terror-framing matches per 1,000 words and
+            Al-Manar Arabic records 0.08. A separate exhibit measures coverage around four
+            UNIFIL-documented events.
           </p>
           <Link
             href="/media-war"

@@ -22,7 +22,7 @@ const jet = JetBrains_Mono({
 const SITE_URL = "https://ziopsyop.me";
 
 const SITE_DESCRIPTION =
-  "ZIOPSYOP is an open-source counter-propaganda platform documenting Israeli information operations — comparing 1.47 million messages from 20 multilingual news sources alongside separate Discord and Reddit archives.";
+  "ZIOPSYOP is an open-source counter-propaganda platform documenting Israeli information operations — comparing more than 1.47 million messages from 20 multilingual news sources alongside separate Discord and Reddit archives.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

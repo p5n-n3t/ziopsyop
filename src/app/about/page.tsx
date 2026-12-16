@@ -217,7 +217,7 @@ export default function AboutPage() {
             <p className="text-xs text-gray-400 leading-relaxed">
               Analysis covers r/ForbiddenBromance activity from September 2019 through June 2026.
               The current structured military tables are densest from November 2024 through June
-              2025. Part III compares a corpus of 1.47 million messages from 20 multilingual sources.
+              2025. The Part III archive contains 1,507,524 normalized messages from 20 multilingual sources.
               Its separate daily event index covers three publishers from August 2023 through July
               2026. The table counts and coverage dates appear in the{" "}
               <Link href="/sources" className="text-cyan-300 underline decoration-cyan-300/30 underline-offset-4 hover:text-cyan-200">

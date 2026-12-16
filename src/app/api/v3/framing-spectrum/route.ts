@@ -14,7 +14,7 @@ export async function GET() {
   // Try Supabase first
   if (SB_URL && SB_KEY) {
     try {
-      const res = await fetch(`${SB_URL}/rest/v1/source_framing_totals?select=*&order=terror_framing_per_1k_words.desc`, {
+      const res = await fetch(`${SB_URL}/rest/v1/source_framing_totals?select=*&total_messages_included=gt.0&order=terror_framing_per_1k_words.desc`, {
         headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` },
         next: { revalidate: 3600 },
       });
@@ -22,17 +22,21 @@ export async function GET() {
         const rows: Record<string, unknown>[] = await res.json();
         if (rows.length > 0) {
           // Reshape to match existing /api/v2/ format
-          const shaped: Record<string, Record<string, number>> = {};
+          const shaped: Record<string, Record<string, unknown>> = {};
           for (const r of rows) {
             shaped[r.source_id as string] = {
-              total_words: r.total_words as number,
-              terror_framing: r.terror_framing_per_1k_words as number,
-              civilian_casualties: r.civilian_casualties_per_1k_words as number,
-              human_shields: r.human_shields_per_1k_words as number,
-              weapons_procurement: r.weapons_procurement_per_1k_words as number,
-              self_defense: r.self_defense_per_1k_words as number,
-              unifil: r.unifil_per_1k_words as number,
-              resistance_framing: r.resistance_framing_per_1k_words as number,
+              total_words: r.total_words,
+              total_msgs_included: r.total_messages_included,
+              total_msgs_all: r.total_messages_all,
+              pct_included: r.pct_included,
+              terror_framing: r.terror_framing_per_1k_words,
+              civilian_casualties: r.civilian_casualties_per_1k_words,
+              human_shields: r.human_shields_per_1k_words,
+              weapons_procurement: r.weapons_procurement_per_1k_words,
+              self_defense: r.self_defense_per_1k_words,
+              unifil: r.unifil_per_1k_words,
+              resistance_framing: r.resistance_framing_per_1k_words,
+              note: "Computed on Lebanon-relevant messages only (classification.relevance == 'include')",
             };
           }
           return NextResponse.json(shaped, { headers: { ...CORS, "X-Source": "supabase" } });
