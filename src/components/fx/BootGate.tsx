@@ -1,7 +1,7 @@
 "use client";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useCallback } from "react";
 import { WelcomeSequence } from "@/components/fx/boot/WelcomeSequence";
 import { BootContext } from "@/components/fx/BootContext";
 
@@ -14,15 +14,10 @@ type Phase = "site" | "welcome" | "cinematic";
 
 export function BootGate({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const [phase, setPhase] = useState<Phase>("site");
+  // Render the cover in the initial HTML, before the homepage can paint.
+  // The root layout persists, so returning home through a link won't replay it.
+  const [phase, setPhase] = useState<Phase>(() => pathname === "/" ? "welcome" : "site");
   const [revealing, setRevealing] = useState(false);
-
-  useEffect(() => {
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (window.location.pathname !== "/" || motion.matches) return;
-    const frame = window.requestAnimationFrame(() => setPhase("welcome"));
-    return () => window.cancelAnimationFrame(frame);
-  }, []);
 
   const handleComplete = useCallback(() => {
     setPhase("site");
@@ -43,16 +38,14 @@ export function BootGate({ children }: { children: React.ReactNode }) {
 
   return (
     <BootContext.Provider value={{ booted: siteVisible, watchIntro }}>
-      <div
-        aria-hidden={!siteVisible}
-        inert={!siteVisible}
-        className={siteVisible ? undefined : "pointer-events-none select-none"}
-      >
-        {children}
-      </div>
       {activePhase === "welcome" && (
         <WelcomeSequence onComplete={handleComplete} onWatchIntro={watchIntro} />
       )}
+      <div
+        inert={activePhase === "cinematic" && !revealing}
+      >
+        {children}
+      </div>
       {activePhase === "cinematic" && (
         <ZioBootSequence
           skipDelaySeconds={0}

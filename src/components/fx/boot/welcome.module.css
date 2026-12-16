@@ -11,6 +11,15 @@
   color: var(--foreground);
 }
 
+/* Keep the following site, including its fixed navigation, out of the first paint. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .welcome + div { visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .welcome { display: none; }
+}
+
 .field {
   position: absolute;
   inset: 0;
